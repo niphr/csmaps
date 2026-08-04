@@ -1,3 +1,18 @@
+# Version 2026.8.4
+
+## Documentation
+* Corrected the split-layout description. The split layouts move the northern counties and municipalities down beside southern Norway. They do not reposition Svalbard or Jan Mayen, which the package does not contain.
+* Corrected the insert-Oslo description. The inset is a magnified copy of Oslo placed in the blank area east of the mainland outline, not in the lower-left corner. On the municipality maps it is the municipality outline, not the city wards.
+* Corrected `annotate_oslo_nor_map_bxxxx_split_dt()`. Its box matches the county split maps only; the municipality split maps carry no magnified Oslo copy.
+* Documented the `position_geolabels` and `position_title` column schemas, which differ from the map schema, and the `repel` flag on the county label datasets.
+* Documented that `nor_municip_map_b2024_*` holds 356 municipalities. Haram (`municip_nor1580`) has no polygon, so `municip_nor1508` still covers it.
+* Documented that the `sf` datasets carry no EPSG authority code, although `sf` treats their CRS as equal to EPSG:4326.
+* Added `@family` groupings and vignette cross-references to every help page.
+* Expanded `README.md` with an installation snippet, a quick start and a which-map-do-I-want table.
+
+## Other
+* Added `^Rplots\.pdf$` to `.Rbuildignore`.
+
 # Version 2025.8.21
 
 CRAN submission.

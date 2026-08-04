@@ -7,8 +7,12 @@
 \alias{oslo_ward_map_b2024_default_sf}
 \title{Map of Oslo wards (bydeler) in sf format}
 \format{
+Each dataset is an \code{sf} data frame with one row per ward:
 \describe{
-\item{geometry}{MULTIPOLYGON geometry column (CRS: WGS84 / EPSG:4326).}
+\item{geometry}{MULTIPOLYGON geometry column. Geographic coordinates on
+  WGS84 (\code{"+proj=longlat +datum=WGS84 +no_defs"}), which \pkg{sf}
+  treats as equal to EPSG:4326. The objects carry no EPSG authority code,
+  so \code{sf::st_crs(x)$epsg} is \code{NA}.}
 \item{location_code}{Ward code (e.g. \code{"wardoslo_nor030101"}).}
 }
 
@@ -29,7 +33,9 @@ with the \pkg{sf} package and \code{ggplot2::geom_sf()}.
 This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
-Borders provided for 2024, 2020.
+Borders provided for 2024, 2020, in the default layout only. Both hold the
+15 wards \code{wardoslo_nor030101} to \code{wardoslo_nor030115}, and the two
+objects are identical.
 }
 \examples{
 library(ggplot2)
@@ -38,4 +44,18 @@ q <- q + geom_sf(fill = "white", color = "black", linewidth = 0.4)
 q <- q + theme_void()
 q
 }
+\seealso{
+\code{vignette("sf_interactive", package = "csmaps")} shows the sf-plus-
+\pkg{leaflet} workflow, but on the county sf dataset. No vignette uses an
+Oslo ward sf dataset.
+
+Other Oslo ward maps: 
+\code{\link{oslo_ward_map_bxxxx_default_dt}}
+
+Other sf maps: 
+\code{\link{nor_county_map_bxxxx_default_sf}},
+\code{\link{nor_municip_map_bxxxx_default_sf}}
+}
+\concept{Oslo ward maps}
+\concept{sf maps}
 \keyword{datasets}

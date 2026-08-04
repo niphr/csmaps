@@ -8,8 +8,12 @@
 \alias{nor_municip_map_b2019_default_sf}
 \title{Maps of Norwegian municipalities in sf format}
 \format{
+Each dataset is an \code{sf} data frame with one row per municipality:
 \describe{
-\item{geometry}{MULTIPOLYGON geometry column (CRS: WGS84 / EPSG:4326).}
+\item{geometry}{MULTIPOLYGON geometry column. Geographic coordinates on
+  WGS84 (\code{"+proj=longlat +datum=WGS84 +no_defs"}), which \pkg{sf}
+  treats as equal to EPSG:4326. The objects carry no EPSG authority code,
+  so \code{sf::st_crs(x)$epsg} is \code{NA}.}
 \item{location_code}{Municipality code (e.g. \code{"municip_nor0301"}).}
 }
 
@@ -34,7 +38,10 @@ We conveniently package map datasets for Norwegian municipalities
 This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
-Borders for 2024, 2020, and 2019 are provided.
+Borders for 2024, 2020, and 2019 are provided, in the default layout only,
+holding 356, 356 and 422 municipalities respectively. The 2024 datasets carry
+the same Haram gap as the data.table versions; see
+\code{\link{nor_municip_map_bxxxx_default_dt}}.
 }
 \examples{
 library(ggplot2)
@@ -43,4 +50,20 @@ q <- q + geom_sf(fill = "white", color = "black", linewidth = 0.2)
 q <- q + theme_void()
 q
 }
+\seealso{
+\code{vignette("sf_interactive", package = "csmaps")} shows the sf-plus-
+\pkg{leaflet} workflow, but on the county sf dataset. No vignette uses a
+municipality sf dataset.
+
+Other municipality maps: 
+\code{\link{nor_municip_map_bxxxx_default_dt}},
+\code{\link{nor_municip_map_bxxxx_insert_oslo_dt}},
+\code{\link{nor_municip_map_bxxxx_split_dt}}
+
+Other sf maps: 
+\code{\link{nor_county_map_bxxxx_default_sf}},
+\code{\link{oslo_ward_map_bxxxx_default_sf}}
+}
+\concept{municipality maps}
+\concept{sf maps}
 \keyword{datasets}

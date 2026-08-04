@@ -9,8 +9,12 @@
 \alias{nor_county_map_b2017_default_sf}
 \title{Maps of Norwegian counties in sf format}
 \format{
+Each dataset is an \code{sf} data frame with one row per county:
 \describe{
-\item{geometry}{MULTIPOLYGON geometry column (CRS: WGS84 / EPSG:4326).}
+\item{geometry}{MULTIPOLYGON geometry column. Geographic coordinates on
+  WGS84 (\code{"+proj=longlat +datum=WGS84 +no_defs"}), which \pkg{sf}
+  treats as equal to EPSG:4326. The objects carry no EPSG authority code,
+  so \code{sf::st_crs(x)$epsg} is \code{NA}.}
 \item{location_code}{County code (e.g. \code{"county_nor03"}).}
 }
 
@@ -39,7 +43,9 @@ We conveniently package map datasets for Norwegian counties
 This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
-Borders for 2024, 2020, 2019, and 2017 are provided.
+Borders for 2024, 2020, 2019, and 2017 are provided, in the default layout
+only. The number of counties differs by border year: 15 in 2024, 11 in 2020,
+18 in 2019, and 19 in 2017.
 }
 \examples{
 library(ggplot2)
@@ -48,4 +54,20 @@ q <- q + geom_sf(fill = "white", color = "black", linewidth = 0.4)
 q <- q + theme_void()
 q
 }
+\seealso{
+\code{vignette("sf_interactive", package = "csmaps")} passes
+\code{nor_county_map_b2024_default_sf} to \pkg{leaflet}. No vignette uses the
+2020, 2019 or 2017 sf datasets.
+
+Other county maps: 
+\code{\link{nor_county_map_bxxxx_default_dt}},
+\code{\link{nor_county_map_bxxxx_insert_oslo_dt}},
+\code{\link{nor_county_map_bxxxx_split_dt}}
+
+Other sf maps: 
+\code{\link{nor_municip_map_bxxxx_default_sf}},
+\code{\link{oslo_ward_map_bxxxx_default_sf}}
+}
+\concept{county maps}
+\concept{sf maps}
 \keyword{datasets}

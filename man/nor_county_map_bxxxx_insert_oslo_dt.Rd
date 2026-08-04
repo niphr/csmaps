@@ -13,12 +13,28 @@
 \alias{nor_county_position_geolabels_b2017_insert_oslo_dt}
 \title{Maps of Norwegian counties with an insert for Oslo in data.table format}
 \format{
+The four \code{nor_county_map_*_insert_oslo_dt} datasets are
+\code{data.table}s with one row per polygon vertex:
 \describe{
 \item{long}{Longitude in decimal degrees (WGS84).}
 \item{lat}{Latitude in decimal degrees (WGS84).}
-\item{order}{The order that this line should be plotted in.}
-\item{group}{Polygon group identifier; use as the \code{group} aesthetic in ggplot2.}
+\item{order}{Integer draw order carried over from the source polygon
+  conversion. \code{ggplot2::geom_polygon()} follows row order, so you rarely
+  need this column, and its values are not contiguous in every dataset.}
+\item{group}{Factor, one level per closed polygon ring; use as the
+  \code{group} aesthetic in ggplot2. Several rings can share one
+  \code{location_code}.}
 \item{location_code}{County code (e.g. \code{"county_nor03"}).}
+}
+The four \code{nor_county_position_geolabels_*_insert_oslo_dt} datasets are
+\code{data.table}s with one row per county:
+\describe{
+\item{location_code}{County code (e.g. \code{"county_nor03"}).}
+\item{long}{Longitude in decimal degrees (WGS84) of the label anchor.}
+\item{lat}{Latitude in decimal degrees (WGS84) of the label anchor.}
+\item{repel}{Logical layout flag. Draw the \code{TRUE} rows with
+  \code{ggrepel::geom_label_repel()} and the \code{FALSE} rows with
+  \code{ggplot2::geom_label()}.}
 }
 
 An object of class \code{data.table} (inherits from \code{data.frame}) with 4537 rows and 5 columns.
@@ -58,11 +74,24 @@ nor_county_position_geolabels_b2017_insert_oslo_dt
 \description{
 We conveniently package map datasets for Norwegian counties
 (taken from Geonorge) that can be used in ggplot2 without needing any geo
-libraries. An inset panel positions Oslo in the lower-left corner for better
-readability. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
+libraries. Every county keeps its default position, and a magnified copy of
+Oslo is added in the blank area east of the mainland outline. This data is
+licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
-Borders for 2024, 2020, 2019, and 2017 are provided.
+Borders for 2024, 2020, 2019, and 2017 are provided. The number of counties
+differs by border year: 15 in 2024, 11 in 2020, 18 in 2019, and 19 in 2017.
+
+Oslo therefore appears twice. Both copies keep
+\code{location_code == "county_nor03"}; the magnified copy takes \code{group}
+levels that start with \code{"x"} and spans longitude 17.99 to 23.08 and
+latitude 60.39 to 63.96. Pair the dataset with
+\code{\link{nor_xxx_position_title_insert_oslo_bxxxx_insert_oslo_dt}}, which
+holds the coordinate for an "Oslo" caption above that copy.
+
+Each border year has a polygon table (\code{nor_county_map_*}) and a label
+table (\code{nor_county_position_geolabels_*}). The two hold the same set of
+\code{location_code} values, but different columns.
 }
 \examples{
 # 2024 borders
@@ -146,4 +175,21 @@ q <- q + theme_void()
 q <- q + coord_quickmap()
 q
 }
+\seealso{
+\code{vignette("layout", package = "csmaps")} draws
+\code{nor_county_map_b2024_insert_oslo_dt} and explains the layout. No
+vignette uses the 2020, 2019 or 2017 datasets, or any label dataset on this
+page.
+
+Other county maps: 
+\code{\link{nor_county_map_bxxxx_default_dt}},
+\code{\link{nor_county_map_bxxxx_default_sf}},
+\code{\link{nor_county_map_bxxxx_split_dt}}
+
+Other insert-Oslo layout datasets: 
+\code{\link{nor_municip_map_bxxxx_insert_oslo_dt}},
+\code{\link{nor_xxx_position_title_insert_oslo_bxxxx_insert_oslo_dt}}
+}
+\concept{county maps}
+\concept{insert-Oslo layout datasets}
 \keyword{datasets}

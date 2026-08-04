@@ -7,11 +7,16 @@
 \alias{nor_municip_map_b2020_split_dt}
 \title{Split map of Norwegian municipalities in data.table format}
 \format{
+Both datasets are \code{data.table}s with one row per polygon vertex:
 \describe{
 \item{long}{Longitude in decimal degrees (WGS84).}
 \item{lat}{Latitude in decimal degrees (WGS84).}
-\item{order}{The order that this line should be plotted in.}
-\item{group}{Polygon group identifier; use as the \code{group} aesthetic in ggplot2.}
+\item{order}{Integer draw order carried over from the source polygon
+  conversion. \code{ggplot2::geom_polygon()} follows row order, so you rarely
+  need this column, and its values are not contiguous in every dataset.}
+\item{group}{Factor, one level per closed polygon ring; use as the
+  \code{group} aesthetic in ggplot2. Several rings can share one
+  \code{location_code}.}
 \item{location_code}{Municipality code (e.g. \code{"municip_nor0301"}).}
 }
 
@@ -28,12 +33,26 @@ nor_municip_map_b2020_split_dt
 \description{
 We conveniently package map datasets for Norwegian municipalities
 (taken from Geonorge) that can be used in ggplot2 without needing any geo
-libraries. The split layout repositions Svalbard and Jan Mayen as separate
-panels to reduce whitespace. This data is licensed under Creative Commons BY
-4.0 (CC BY 4.0).
+libraries. The split layout moves the far-northern municipalities down beside
+southern Norway, which cuts the whitespace that a full-length map leaves.
+This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
-Borders for 2024 and 2020 are provided.
+Borders for 2024 and 2020 are provided, each holding 356 municipalities. Both
+layouts move 80 of them. In 2024 those are the municipalities of Nordland
+(codes \code{municip_nor18xx}), Troms (\code{municip_nor55xx}) and Finnmark
+(\code{municip_nor56xx}); in 2020 they are Nordland
+(\code{municip_nor18xx}) and Troms og Finnmark (\code{municip_nor54xx}).
+Every other municipality keeps its default coordinates. The package holds no
+Svalbard or Jan Mayen polygons, in this layout or any other.
+
+Unlike the county split maps, these datasets hold no magnified copy of Oslo,
+so \code{annotate_oslo_nor_map_bxxxx_split_dt()} would draw an empty box on
+them. There is no matching \code{nor_municip_position_geolabels_*_split_dt}
+label dataset.
+
+The 2024 datasets carry the same Haram gap as the default layout; see
+\code{\link{nor_municip_map_bxxxx_default_dt}}.
 }
 \examples{
 # 2024 borders
@@ -64,4 +83,14 @@ q <- q + theme_void()
 q <- q + coord_quickmap()
 q
 }
+\seealso{
+\code{vignette("layout", package = "csmaps")} explains the split layout, but
+draws it with the county map. No vignette uses a municipality split dataset.
+
+Other municipality maps: 
+\code{\link{nor_municip_map_bxxxx_default_dt}},
+\code{\link{nor_municip_map_bxxxx_default_sf}},
+\code{\link{nor_municip_map_bxxxx_insert_oslo_dt}}
+}
+\concept{municipality maps}
 \keyword{datasets}

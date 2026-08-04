@@ -4,12 +4,27 @@
 #' the "Oslo" text label should be placed when using an \code{_insert_oslo}
 #' map dataset.
 #'
+#' Datasets are provided for 2024, 2020, 2019 and 2017. All four are identical
+#' and hold the single coordinate longitude 19.75, latitude 64.5, because the
+#' magnified Oslo copy sits in the same place in every insert-Oslo map. The
+#' coordinate is above that copy, which spans longitude 17.99 to 23.08 and
+#' latitude 60.39 to 63.96.
+#'
+#' The label is granularity-free, which is what \code{xxx} in the name means:
+#' the same coordinate serves the county and the municipality insert-Oslo maps.
+#'
 #' @format
+#' Each dataset is a one-row \code{data.table}:
 #' \describe{
 #' \item{long}{Longitude in decimal degrees (WGS84) for the label anchor.}
 #' \item{lat}{Latitude in decimal degrees (WGS84) for the label anchor.}
 #' }
 #' @source Derived from the insert-Oslo layout coordinates; no external source.
+#' @seealso
+#' \code{vignette("layout", package = "csmaps")} places this label on
+#' \code{nor_county_map_b2024_insert_oslo_dt}. No vignette uses the 2020, 2019
+#' or 2017 datasets.
+#' @family insert-Oslo layout datasets
 #' @examples
 #' # 2020 borders
 #' library(ggplot2)

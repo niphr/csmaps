@@ -13,3 +13,4 @@ CLAUDE.md
 .claude
 ^index\.md$
 ^pkgdown$
+^Rplots\.pdf$

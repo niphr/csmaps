@@ -11,12 +11,26 @@
 \alias{nor_municip_position_geolabels_b2019_insert_oslo_dt}
 \title{Maps of Norwegian municipalities with an insert for Oslo in data.table format}
 \format{
+The three \code{nor_municip_map_*_insert_oslo_dt} datasets are
+\code{data.table}s with one row per polygon vertex:
 \describe{
 \item{long}{Longitude in decimal degrees (WGS84).}
 \item{lat}{Latitude in decimal degrees (WGS84).}
-\item{order}{The order that this line should be plotted in.}
-\item{group}{Polygon group identifier; use as the \code{group} aesthetic in ggplot2.}
+\item{order}{Integer draw order carried over from the source polygon
+  conversion. \code{ggplot2::geom_polygon()} follows row order, so you rarely
+  need this column, and its values are not contiguous in every dataset.}
+\item{group}{Factor, one level per closed polygon ring; use as the
+  \code{group} aesthetic in ggplot2. Several rings can share one
+  \code{location_code}.}
 \item{location_code}{Municipality code (e.g. \code{"municip_nor0301"}).}
+}
+The three \code{nor_municip_position_geolabels_*_insert_oslo_dt} datasets are
+\code{data.table}s with one row per municipality. They carry no \code{repel}
+column, unlike the county label datasets:
+\describe{
+\item{location_code}{Municipality code (e.g. \code{"municip_nor0301"}).}
+\item{long}{Longitude in decimal degrees (WGS84) of the label anchor.}
+\item{lat}{Latitude in decimal degrees (WGS84) of the label anchor.}
 }
 
 An object of class \code{data.table} (inherits from \code{data.frame}) with 30659 rows and 5 columns.
@@ -48,12 +62,27 @@ nor_municip_position_geolabels_b2019_insert_oslo_dt
 \description{
 We conveniently package map datasets for Norwegian municipalities
 (taken from Geonorge) that can be used in ggplot2 without needing any geo
-libraries. An inset panel positions Oslo wards in the lower-left corner for
-better readability. This data is licensed under Creative Commons BY 4.0
-(CC BY 4.0).
+libraries. Every municipality keeps its default position, and a magnified
+copy of the Oslo municipality is added in the blank area east of the mainland
+outline. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
-Borders for 2024, 2020, and 2019 are provided.
+Borders for 2024, 2020, and 2019 are provided, holding 356, 356 and 422
+municipalities respectively. The 2024 datasets carry the same Haram gap as
+the default layout; see \code{\link{nor_municip_map_bxxxx_default_dt}}.
+
+Oslo therefore appears twice. Both copies keep
+\code{location_code == "municip_nor0301"}; the magnified copy takes
+\code{group} levels that start with \code{"x"} and spans longitude 17.99 to
+23.08 and latitude 60.39 to 63.96. It is the municipality outline, not the
+15 city wards; for those, see
+\code{\link{oslo_ward_map_bxxxx_default_dt}}. Pair the dataset with
+\code{\link{nor_xxx_position_title_insert_oslo_bxxxx_insert_oslo_dt}}, which
+holds the coordinate for an "Oslo" caption above the magnified copy.
+
+Each border year has a polygon table (\code{nor_municip_map_*}) and a label
+table (\code{nor_municip_position_geolabels_*}). The two hold the same set of
+\code{location_code} values, but different columns.
 }
 \examples{
 # 2024 borders
@@ -116,4 +145,20 @@ q <- q + theme_void()
 q <- q + coord_quickmap()
 q
 }
+\seealso{
+\code{vignette("layout", package = "csmaps")} explains the insert-Oslo
+layout, but draws it with the county map. No vignette uses a municipality
+insert-Oslo dataset.
+
+Other municipality maps: 
+\code{\link{nor_municip_map_bxxxx_default_dt}},
+\code{\link{nor_municip_map_bxxxx_default_sf}},
+\code{\link{nor_municip_map_bxxxx_split_dt}}
+
+Other insert-Oslo layout datasets: 
+\code{\link{nor_county_map_bxxxx_insert_oslo_dt}},
+\code{\link{nor_xxx_position_title_insert_oslo_bxxxx_insert_oslo_dt}}
+}
+\concept{insert-Oslo layout datasets}
+\concept{municipality maps}
 \keyword{datasets}

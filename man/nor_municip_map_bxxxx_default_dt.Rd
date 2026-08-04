@@ -11,12 +11,26 @@
 \alias{nor_municip_position_geolabels_b2019_default_dt}
 \title{Maps of Norwegian municipalities in data.table format}
 \format{
+The three \code{nor_municip_map_*_default_dt} datasets are \code{data.table}s
+with one row per polygon vertex:
 \describe{
 \item{long}{Longitude in decimal degrees (WGS84).}
 \item{lat}{Latitude in decimal degrees (WGS84).}
-\item{order}{The order that this line should be plotted in.}
-\item{group}{Polygon group identifier; use as the \code{group} aesthetic in ggplot2.}
+\item{order}{Integer draw order carried over from the source polygon
+  conversion. \code{ggplot2::geom_polygon()} follows row order, so you rarely
+  need this column, and its values are not contiguous in every dataset.}
+\item{group}{Factor, one level per closed polygon ring; use as the
+  \code{group} aesthetic in ggplot2. Several rings can share one
+  \code{location_code}.}
 \item{location_code}{Municipality code (e.g. \code{"municip_nor0301"}).}
+}
+The three \code{nor_municip_position_geolabels_*_default_dt} datasets are
+\code{data.table}s with one row per municipality. They carry no \code{repel}
+column, unlike the county label datasets:
+\describe{
+\item{location_code}{Municipality code (e.g. \code{"municip_nor0301"}).}
+\item{long}{Longitude in decimal degrees (WGS84) of the label anchor.}
+\item{lat}{Latitude in decimal degrees (WGS84) of the label anchor.}
 }
 
 An object of class \code{data.table} (inherits from \code{data.frame}) with 30601 rows and 5 columns.
@@ -51,7 +65,18 @@ We conveniently package map datasets for Norwegian municipalities
 libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
-Borders for 2024, 2020, and 2019 are provided.
+Borders for 2024, 2020, and 2019 are provided, holding 356, 356 and 422
+municipalities respectively.
+
+The 2024 datasets are one municipality short of the official 2024 set of 357.
+Haram (\code{municip_nor1580}) was separated from \code{municip_nor1508} on
+1 January 2024, but it has no polygon here: the \code{municip_nor1508}
+coordinates are unchanged from \code{municip_nor1507} in the 2020 datasets,
+so the Haram area is still inside \code{municip_nor1508}.
+
+Each border year has a polygon table (\code{nor_municip_map_*}) and a label
+table (\code{nor_municip_position_geolabels_*}). The two hold the same set of
+\code{location_code} values, but different columns.
 }
 \examples{
 # 2024 borders
@@ -96,4 +121,15 @@ q <- q + theme_void()
 q <- q + coord_quickmap()
 q
 }
+\seealso{
+\code{vignette("csmaps", package = "csmaps")} draws
+\code{nor_municip_map_b2024_default_dt}. No vignette uses the 2020 or 2019
+datasets, or any label dataset on this page.
+
+Other municipality maps: 
+\code{\link{nor_municip_map_bxxxx_default_sf}},
+\code{\link{nor_municip_map_bxxxx_insert_oslo_dt}},
+\code{\link{nor_municip_map_bxxxx_split_dt}}
+}
+\concept{municipality maps}
 \keyword{datasets}

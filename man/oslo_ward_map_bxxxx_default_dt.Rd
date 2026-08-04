@@ -9,12 +9,27 @@
 \alias{oslo_ward_position_geolabels_b2020_default_dt}
 \title{Map of Oslo wards (bydeler) in data.table format}
 \format{
+\code{oslo_ward_map_b2024_default_dt} and
+\code{oslo_ward_map_b2020_default_dt} are \code{data.table}s with one row per
+polygon vertex:
 \describe{
 \item{long}{Longitude in decimal degrees (WGS84).}
 \item{lat}{Latitude in decimal degrees (WGS84).}
-\item{order}{The order that this line should be plotted in.}
-\item{group}{Polygon group identifier; use as the \code{group} aesthetic in ggplot2.}
+\item{order}{Integer draw order carried over from the source polygon
+  conversion. \code{ggplot2::geom_polygon()} follows row order, so you rarely
+  need this column.}
+\item{group}{Factor, one level per closed polygon ring; use as the
+  \code{group} aesthetic in ggplot2. Here each ward has exactly one ring.}
 \item{location_code}{Ward code (e.g. \code{"wardoslo_nor030101"}).}
+}
+\code{oslo_ward_position_geolabels_b2024_default_dt} and
+\code{oslo_ward_position_geolabels_b2020_default_dt} are \code{data.table}s
+with one row per ward. They carry no \code{repel} column, unlike the county
+label datasets:
+\describe{
+\item{location_code}{Ward code (e.g. \code{"wardoslo_nor030101"}).}
+\item{long}{Longitude in decimal degrees (WGS84) of the label anchor.}
+\item{lat}{Latitude in decimal degrees (WGS84) of the label anchor.}
 }
 
 An object of class \code{data.table} (inherits from \code{data.frame}) with 1372 rows and 5 columns.
@@ -41,7 +56,15 @@ We conveniently package map datasets for Oslo wards (bydeler)
 libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
-Borders provided for 2024, 2020.
+Borders provided for 2024, 2020. Both hold the 15 wards
+\code{wardoslo_nor030101} to \code{wardoslo_nor030115}, one closed polygon
+ring each. The 2024 and 2020 objects are identical, for the maps and for the
+label datasets alike. Only the default layout is provided; there is no
+insert-Oslo or split ward map.
+
+Each border year has a polygon table (\code{oslo_ward_map_*}) and a label
+table (\code{oslo_ward_position_geolabels_*}). The two hold the same set of
+\code{location_code} values, but different columns.
 }
 \examples{
 # 2024 borders
@@ -82,4 +105,15 @@ q <- q + theme_void()
 q <- q + coord_quickmap()
 q
 }
+\seealso{
+\code{vignette("layout", package = "csmaps")} draws
+\code{oslo_ward_map_b2024_default_dt}, and
+\code{vignette("customization", package = "csmaps")} labels it with
+\code{oslo_ward_position_geolabels_b2024_default_dt}. No vignette uses the
+2020 datasets.
+
+Other Oslo ward maps: 
+\code{\link{oslo_ward_map_bxxxx_default_sf}}
+}
+\concept{Oslo ward maps}
 \keyword{datasets}

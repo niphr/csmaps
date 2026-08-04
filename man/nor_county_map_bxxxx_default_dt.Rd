@@ -13,12 +13,28 @@
 \alias{nor_county_position_geolabels_b2017_default_dt}
 \title{Maps of Norwegian counties in data.table format}
 \format{
+The four \code{nor_county_map_*_default_dt} datasets are \code{data.table}s
+with one row per polygon vertex:
 \describe{
 \item{long}{Longitude in decimal degrees (WGS84).}
 \item{lat}{Latitude in decimal degrees (WGS84).}
-\item{order}{The order that this line should be plotted in.}
-\item{group}{Polygon group identifier; use as the \code{group} aesthetic in ggplot2.}
+\item{order}{Integer draw order carried over from the source polygon
+  conversion. \code{ggplot2::geom_polygon()} follows row order, so you rarely
+  need this column, and its values are not contiguous in every dataset.}
+\item{group}{Factor, one level per closed polygon ring; use as the
+  \code{group} aesthetic in ggplot2. Several rings can share one
+  \code{location_code}.}
 \item{location_code}{County code (e.g. \code{"county_nor03"}).}
+}
+The four \code{nor_county_position_geolabels_*_default_dt} datasets are
+\code{data.table}s with one row per county:
+\describe{
+\item{location_code}{County code (e.g. \code{"county_nor03"}).}
+\item{long}{Longitude in decimal degrees (WGS84) of the label anchor.}
+\item{lat}{Latitude in decimal degrees (WGS84) of the label anchor.}
+\item{repel}{Logical layout flag. Draw the \code{TRUE} rows with
+  \code{ggrepel::geom_label_repel()} and the \code{FALSE} rows with
+  \code{ggplot2::geom_label()}.}
 }
 
 An object of class \code{data.table} (inherits from \code{data.frame}) with 4479 rows and 5 columns.
@@ -61,7 +77,12 @@ We conveniently package map datasets for Norwegian counties
 libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
-Borders for 2024, 2020, 2019, and 2017 are provided.
+Borders for 2024, 2020, 2019, and 2017 are provided. The number of counties
+differs by border year: 15 in 2024, 11 in 2020, 18 in 2019, and 19 in 2017.
+
+Each border year has a polygon table (\code{nor_county_map_*}) and a label
+table (\code{nor_county_position_geolabels_*}). The two hold the same set of
+\code{location_code} values, but different columns.
 }
 \examples{
 # 2024 borders
@@ -120,4 +141,16 @@ q <- q + theme_void()
 q <- q + coord_quickmap()
 q
 }
+\seealso{
+\code{vignette("csmaps", package = "csmaps")} draws this map, and
+\code{vignette("layout", package = "csmaps")} explains the naming scheme.
+Both use \code{nor_county_map_b2024_default_dt}. No vignette uses the 2020,
+2019 or 2017 datasets, or any label dataset on this page.
+
+Other county maps: 
+\code{\link{nor_county_map_bxxxx_default_sf}},
+\code{\link{nor_county_map_bxxxx_insert_oslo_dt}},
+\code{\link{nor_county_map_bxxxx_split_dt}}
+}
+\concept{county maps}
 \keyword{datasets}

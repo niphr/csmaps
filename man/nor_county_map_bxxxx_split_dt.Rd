@@ -10,12 +10,29 @@
 \alias{annotate_oslo_nor_map_bxxxx_split_dt}
 \title{Split map of Norwegian counties in data.table format}
 \format{
+\code{nor_county_map_b2024_split_dt} and \code{nor_county_map_b2020_split_dt}
+are \code{data.table}s with one row per polygon vertex:
 \describe{
 \item{long}{Longitude in decimal degrees (WGS84).}
 \item{lat}{Latitude in decimal degrees (WGS84).}
-\item{order}{The order that this line should be plotted in.}
-\item{group}{Polygon group identifier; use as the \code{group} aesthetic in ggplot2.}
+\item{order}{Integer draw order carried over from the source polygon
+  conversion. \code{ggplot2::geom_polygon()} follows row order, so you rarely
+  need this column, and its values are not contiguous in every dataset.}
+\item{group}{Factor, one level per closed polygon ring; use as the
+  \code{group} aesthetic in ggplot2. Several rings can share one
+  \code{location_code}.}
 \item{location_code}{County code (e.g. \code{"county_nor03"}).}
+}
+\code{nor_county_position_geolabels_b2024_split_dt} and
+\code{nor_county_position_geolabels_b2020_split_dt} are \code{data.table}s
+with one row per county:
+\describe{
+\item{location_code}{County code (e.g. \code{"county_nor03"}).}
+\item{long}{Longitude in decimal degrees (WGS84) of the label anchor.}
+\item{lat}{Latitude in decimal degrees (WGS84) of the label anchor.}
+\item{repel}{Logical layout flag. Draw the \code{TRUE} rows with
+  \code{ggrepel::geom_label_repel()} and the \code{FALSE} rows with
+  \code{ggplot2::geom_label()}.}
 }
 
 An object of class \code{data.table} (inherits from \code{data.frame}) with 4537 rows and 5 columns.
@@ -45,17 +62,38 @@ A list of two \code{ggplot2} layer objects (a rectangle and a text
 \description{
 We conveniently package map datasets for Norwegian counties
 (taken from Geonorge) that can be used in ggplot2 without needing any geo
-libraries. The split layout repositions Svalbard and Jan Mayen as separate
-panels to reduce whitespace. This data is licensed under Creative Commons BY
-4.0 (CC BY 4.0).
+libraries. The split layout moves the far-northern counties down beside
+southern Norway, which cuts the whitespace that a full-length map leaves, and
+it adds a magnified copy of Oslo in the lower left. This data is licensed
+under Creative Commons BY 4.0 (CC BY 4.0).
 
-Returns a list of \code{ggplot2::annotate()} layers that draw a white
-rectangle and an "Oslo" text label in the lower-left panel of any
-\code{_split_dt} map layout. Add this list to a \pkg{ggplot2} plot with
-\code{+}.
+Returns two \code{ggplot2::annotate()} layers: a white rectangle spanning
+longitude 0.5 to 3.9 and latitude 58.9 to 61.4, and the text "Oslo" at
+longitude 2.2, latitude 59.15. Those bounds enclose the magnified Oslo copy
+in \code{nor_county_map_b2024_split_dt} and
+\code{nor_county_map_b2020_split_dt}. Add the list to a \pkg{ggplot2} plot
+with \code{+}, before the \code{geom_polygon()} that draws the map.
 }
 \details{
-Borders for 2024 and 2020 are provided.
+Borders for 2024 (15 counties) and 2020 (11 counties) are provided. The 2024
+layout moves Nordland (\code{county_nor18}), Troms (\code{county_nor55}) and
+Finnmark (\code{county_nor56}). The 2020 layout moves Nordland
+(\code{county_nor18}) and Troms og Finnmark (\code{county_nor54}). Every
+other county keeps its default coordinates. The package holds no Svalbard or
+Jan Mayen polygons, in this layout or any other.
+
+Oslo appears twice. Both copies keep
+\code{location_code == "county_nor03"}; the magnified copy takes \code{group}
+levels that start with \code{"x"} and spans longitude 0.74 to 3.52 and
+latitude 59.30 to 61.24. Draw a box and caption around it with
+\code{annotate_oslo_nor_map_bxxxx_split_dt()}.
+
+Each border year has a polygon table (\code{nor_county_map_*}) and a label
+table (\code{nor_county_position_geolabels_*}). The two hold the same set of
+\code{location_code} values, but different columns.
+
+The municipality split maps carry no magnified Oslo copy, so this annotation
+draws an empty box on them.
 }
 \examples{
 # 2024 borders
@@ -118,4 +156,17 @@ q <- q + theme_void()
 q <- q + coord_quickmap()
 q
 }
+\seealso{
+\code{vignette("layout", package = "csmaps")} draws
+\code{nor_county_map_b2024_split_dt}, and
+\code{vignette("customization", package = "csmaps")} colours it and labels it
+with \code{nor_county_position_geolabels_b2024_split_dt}. No vignette uses
+the 2020 datasets.
+
+Other county maps: 
+\code{\link{nor_county_map_bxxxx_default_dt}},
+\code{\link{nor_county_map_bxxxx_default_sf}},
+\code{\link{nor_county_map_bxxxx_insert_oslo_dt}}
+}
+\concept{county maps}
 \keyword{datasets}

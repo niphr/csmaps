@@ -13,7 +13,7 @@ This data is licensed under Creative Commons BY 4.0 (CC BY 4.0)."><meta property
 
     <a class="navbar-brand me-2" href="../index.html">csmaps</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2025.8.21</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.8.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,9 +75,11 @@ This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).</p>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-
-<dl><dt>geometry</dt>
-<dd><p>MULTIPOLYGON geometry column (CRS: WGS84 / EPSG:4326).</p></dd>
+    <p>Each dataset is an <code>sf</code> data frame with one row per ward:</p><dl><dt>geometry</dt>
+<dd><p>MULTIPOLYGON geometry column. Geographic coordinates on
+  WGS84 (<code>"+proj=longlat +datum=WGS84 +no_defs"</code>), which <span class="pkg">sf</span>
+  treats as equal to EPSG:4326. The objects carry no EPSG authority code,
+  so <code>sf::st_crs(x)$epsg</code> is <code>NA</code>.</p></dd>
 
 <dt>location_code</dt>
 <dd><p>Ward code (e.g. <code>"wardoslo_nor030101"</code>).</p></dd>
@@ -91,7 +93,20 @@ This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Borders provided for 2024, 2020.</p>
+    <p>Borders provided for 2024, 2020, in the default layout only. Both hold the
+15 wards <code>wardoslo_nor030101</code> to <code>wardoslo_nor030115</code>, and the two
+objects are identical.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="../articles/sf_interactive.html">vignette("sf_interactive", package = "csmaps")</a></code> shows the sf-plus-
+<span class="pkg">leaflet</span> workflow, but on the county sf dataset. No vignette uses an
+Oslo ward sf dataset.</p>
+<p>Other Oslo ward maps:
+<code><a href="oslo_ward_map_bxxxx_default_dt.html">oslo_ward_map_bxxxx_default_dt</a></code></p>
+<p>Other sf maps:
+<code><a href="nor_county_map_bxxxx_default_sf.html">nor_county_map_bxxxx_default_sf</a></code>,
+<code><a href="nor_municip_map_bxxxx_default_sf.html">nor_municip_map_bxxxx_default_sf</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -115,7 +130,7 @@ This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

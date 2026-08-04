@@ -19,6 +19,9 @@ oslo_ward_position_geolabels_b2020_default_dt
 
 ## Format
 
+`oslo_ward_map_b2024_default_dt` and `oslo_ward_map_b2020_default_dt`
+are `data.table`s with one row per polygon vertex:
+
 - long:
 
   Longitude in decimal degrees (WGS84).
@@ -29,15 +32,35 @@ oslo_ward_position_geolabels_b2020_default_dt
 
 - order:
 
-  The order that this line should be plotted in.
+  Integer draw order carried over from the source polygon conversion.
+  [`ggplot2::geom_polygon()`](https://ggplot2.tidyverse.org/reference/geom_polygon.html)
+  follows row order, so you rarely need this column.
 
 - group:
 
-  Polygon group identifier; use as the `group` aesthetic in ggplot2.
+  Factor, one level per closed polygon ring; use as the `group`
+  aesthetic in ggplot2. Here each ward has exactly one ring.
 
 - location_code:
 
   Ward code (e.g. `"wardoslo_nor030101"`).
+
+`oslo_ward_position_geolabels_b2024_default_dt` and
+`oslo_ward_position_geolabels_b2020_default_dt` are `data.table`s with
+one row per ward. They carry no `repel` column, unlike the county label
+datasets:
+
+- location_code:
+
+  Ward code (e.g. `"wardoslo_nor030101"`).
+
+- long:
+
+  Longitude in decimal degrees (WGS84) of the label anchor.
+
+- lat:
+
+  Latitude in decimal degrees (WGS84) of the label anchor.
 
 An object of class `data.table` (inherits from `data.frame`) with 1372
 rows and 5 columns.
@@ -54,7 +77,26 @@ Oslo kommune. License: CC BY 4.0.
 
 ## Details
 
-Borders provided for 2024, 2020.
+Borders provided for 2024, 2020. Both hold the 15 wards
+`wardoslo_nor030101` to `wardoslo_nor030115`, one closed polygon ring
+each. The 2024 and 2020 objects are identical, for the maps and for the
+label datasets alike. Only the default layout is provided; there is no
+insert-Oslo or split ward map.
+
+Each border year has a polygon table (`oslo_ward_map_*`) and a label
+table (`oslo_ward_position_geolabels_*`). The two hold the same set of
+`location_code` values, but different columns.
+
+## See also
+
+[`vignette("layout", package = "csmaps")`](https://niphr.github.io/csmaps/articles/layout.md)
+draws `oslo_ward_map_b2024_default_dt`, and
+[`vignette("customization", package = "csmaps")`](https://niphr.github.io/csmaps/articles/customization.md)
+labels it with `oslo_ward_position_geolabels_b2024_default_dt`. No
+vignette uses the 2020 datasets.
+
+Other Oslo ward maps:
+[`oslo_ward_map_bxxxx_default_sf`](https://niphr.github.io/csmaps/reference/oslo_ward_map_bxxxx_default_sf.md)
 
 ## Examples
 

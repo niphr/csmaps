@@ -13,7 +13,7 @@ This data is licensed under Creative Commons BY 4.0 (CC BY 4.0)."><meta property
 
     <a class="navbar-brand me-2" href="../index.html">csmaps</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2025.8.21</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.8.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,9 +79,11 @@ This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).</p>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-
-<dl><dt>geometry</dt>
-<dd><p>MULTIPOLYGON geometry column (CRS: WGS84 / EPSG:4326).</p></dd>
+    <p>Each dataset is an <code>sf</code> data frame with one row per county:</p><dl><dt>geometry</dt>
+<dd><p>MULTIPOLYGON geometry column. Geographic coordinates on
+  WGS84 (<code>"+proj=longlat +datum=WGS84 +no_defs"</code>), which <span class="pkg">sf</span>
+  treats as equal to EPSG:4326. The objects carry no EPSG authority code,
+  so <code>sf::st_crs(x)$epsg</code> is <code>NA</code>.</p></dd>
 
 <dt>location_code</dt>
 <dd><p>County code (e.g. <code>"county_nor03"</code>).</p></dd>
@@ -97,7 +99,22 @@ This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Borders for 2024, 2020, 2019, and 2017 are provided.</p>
+    <p>Borders for 2024, 2020, 2019, and 2017 are provided, in the default layout
+only. The number of counties differs by border year: 15 in 2024, 11 in 2020,
+18 in 2019, and 19 in 2017.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="../articles/sf_interactive.html">vignette("sf_interactive", package = "csmaps")</a></code> passes
+<code>nor_county_map_b2024_default_sf</code> to <span class="pkg">leaflet</span>. No vignette uses the
+2020, 2019 or 2017 sf datasets.</p>
+<p>Other county maps:
+<code><a href="nor_county_map_bxxxx_default_dt.html">nor_county_map_bxxxx_default_dt</a></code>,
+<code><a href="nor_county_map_bxxxx_insert_oslo_dt.html">nor_county_map_bxxxx_insert_oslo_dt</a></code>,
+<code><a href="nor_county_map_bxxxx_split_dt.html">nor_county_map_bxxxx_split_dt</a></code></p>
+<p>Other sf maps:
+<code><a href="nor_municip_map_bxxxx_default_sf.html">nor_municip_map_bxxxx_default_sf</a></code>,
+<code><a href="oslo_ward_map_bxxxx_default_sf.html">oslo_ward_map_bxxxx_default_sf</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -121,7 +138,7 @@ This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

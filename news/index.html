@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">csmaps</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2025.8.21</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.8.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,6 +53,24 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2026.8.4" id="version-202684">Version 2026.8.4<a class="anchor" aria-label="anchor" href="#version-202684"></a></h2>
+<div class="section level3">
+<h3 id="documentation-2026-8-4">Documentation<a class="anchor" aria-label="anchor" href="#documentation-2026-8-4"></a></h3>
+<ul><li>Corrected the split-layout description. The split layouts move the northern counties and municipalities down beside southern Norway. They do not reposition Svalbard or Jan Mayen, which the package does not contain.</li>
+<li>Corrected the insert-Oslo description. The inset is a magnified copy of Oslo placed in the blank area east of the mainland outline, not in the lower-left corner. On the municipality maps it is the municipality outline, not the city wards.</li>
+<li>Corrected <code><a href="../reference/nor_county_map_bxxxx_split_dt.html">annotate_oslo_nor_map_bxxxx_split_dt()</a></code>. Its box matches the county split maps only; the municipality split maps carry no magnified Oslo copy.</li>
+<li>Documented the <code>position_geolabels</code> and <code>position_title</code> column schemas, which differ from the map schema, and the <code>repel</code> flag on the county label datasets.</li>
+<li>Documented that <code>nor_municip_map_b2024_*</code> holds 356 municipalities. Haram (<code>municip_nor1580</code>) has no polygon, so <code>municip_nor1508</code> still covers it.</li>
+<li>Documented that the <code>sf</code> datasets carry no EPSG authority code, although <code>sf</code> treats their CRS as equal to EPSG:4326.</li>
+<li>Added <code>@family</code> groupings and vignette cross-references to every help page.</li>
+<li>Expanded <code>README.md</code> with an installation snippet, a quick start and a which-map-do-I-want table.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="other-2026-8-4">Other<a class="anchor" aria-label="anchor" href="#other-2026-8-4"></a></h3>
+<ul><li>Added <code>^Rplots\.pdf$</code> to <code>.Rbuildignore</code>.</li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2025.8.21" id="version-2025821">Version 2025.8.21<a class="anchor" aria-label="anchor" href="#version-2025821"></a></h2><p class="text-muted">CRAN release: 2025-08-21</p>
 <p>CRAN submission.</p>
 <div class="section level3">
@@ -88,7 +106,7 @@
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

@@ -18,6 +18,8 @@ nor_xxx_position_title_insert_oslo_b2017_insert_oslo_dt
 
 ## Format
 
+Each dataset is a one-row `data.table`:
+
 - long:
 
   Longitude in decimal degrees (WGS84) for the label anchor.
@@ -38,6 +40,28 @@ and 2 columns.
 ## Source
 
 Derived from the insert-Oslo layout coordinates; no external source.
+
+## Details
+
+Datasets are provided for 2024, 2020, 2019 and 2017. All four are
+identical and hold the single coordinate longitude 19.75, latitude 64.5,
+because the magnified Oslo copy sits in the same place in every
+insert-Oslo map. The coordinate is above that copy, which spans
+longitude 17.99 to 23.08 and latitude 60.39 to 63.96.
+
+The label is granularity-free, which is what `xxx` in the name means:
+the same coordinate serves the county and the municipality insert-Oslo
+maps.
+
+## See also
+
+[`vignette("layout", package = "csmaps")`](https://niphr.github.io/csmaps/articles/layout.md)
+places this label on `nor_county_map_b2024_insert_oslo_dt`. No vignette
+uses the 2020, 2019 or 2017 datasets.
+
+Other insert-Oslo layout datasets:
+[`nor_county_map_bxxxx_insert_oslo_dt`](https://niphr.github.io/csmaps/reference/nor_county_map_bxxxx_insert_oslo_dt.md),
+[`nor_municip_map_bxxxx_insert_oslo_dt`](https://niphr.github.io/csmaps/reference/nor_municip_map_bxxxx_insert_oslo_dt.md)
 
 ## Examples
 

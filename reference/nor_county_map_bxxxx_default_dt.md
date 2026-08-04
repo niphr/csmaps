@@ -26,6 +26,9 @@ nor_county_position_geolabels_b2017_default_dt
 
 ## Format
 
+The four `nor_county_map_*_default_dt` datasets are `data.table`s with
+one row per polygon vertex:
+
 - long:
 
   Longitude in decimal degrees (WGS84).
@@ -36,15 +39,41 @@ nor_county_position_geolabels_b2017_default_dt
 
 - order:
 
-  The order that this line should be plotted in.
+  Integer draw order carried over from the source polygon conversion.
+  [`ggplot2::geom_polygon()`](https://ggplot2.tidyverse.org/reference/geom_polygon.html)
+  follows row order, so you rarely need this column, and its values are
+  not contiguous in every dataset.
 
 - group:
 
-  Polygon group identifier; use as the `group` aesthetic in ggplot2.
+  Factor, one level per closed polygon ring; use as the `group`
+  aesthetic in ggplot2. Several rings can share one `location_code`.
 
 - location_code:
 
   County code (e.g. `"county_nor03"`).
+
+The four `nor_county_position_geolabels_*_default_dt` datasets are
+`data.table`s with one row per county:
+
+- location_code:
+
+  County code (e.g. `"county_nor03"`).
+
+- long:
+
+  Longitude in decimal degrees (WGS84) of the label anchor.
+
+- lat:
+
+  Latitude in decimal degrees (WGS84) of the label anchor.
+
+- repel:
+
+  Logical layout flag. Draw the `TRUE` rows with
+  [`ggrepel::geom_label_repel()`](https://ggrepel.slowkow.com/reference/geom_text_repel.html)
+  and the `FALSE` rows with
+  [`ggplot2::geom_label()`](https://ggplot2.tidyverse.org/reference/geom_text.html).
 
 An object of class `data.table` (inherits from `data.frame`) with 4479
 rows and 5 columns.
@@ -73,7 +102,27 @@ Kartverket / Geonorge <https://www.geonorge.no/>. License: CC BY 4.0.
 
 ## Details
 
-Borders for 2024, 2020, 2019, and 2017 are provided.
+Borders for 2024, 2020, 2019, and 2017 are provided. The number of
+counties differs by border year: 15 in 2024, 11 in 2020, 18 in 2019, and
+19 in 2017.
+
+Each border year has a polygon table (`nor_county_map_*`) and a label
+table (`nor_county_position_geolabels_*`). The two hold the same set of
+`location_code` values, but different columns.
+
+## See also
+
+[`vignette("csmaps", package = "csmaps")`](https://niphr.github.io/csmaps/articles/csmaps.md)
+draws this map, and
+[`vignette("layout", package = "csmaps")`](https://niphr.github.io/csmaps/articles/layout.md)
+explains the naming scheme. Both use `nor_county_map_b2024_default_dt`.
+No vignette uses the 2020, 2019 or 2017 datasets, or any label dataset
+on this page.
+
+Other county maps:
+[`nor_county_map_bxxxx_default_sf`](https://niphr.github.io/csmaps/reference/nor_county_map_bxxxx_default_sf.md),
+[`nor_county_map_bxxxx_insert_oslo_dt`](https://niphr.github.io/csmaps/reference/nor_county_map_bxxxx_insert_oslo_dt.md),
+[`nor_county_map_bxxxx_split_dt`](https://niphr.github.io/csmaps/reference/nor_county_map_bxxxx_split_dt.md)
 
 ## Examples
 

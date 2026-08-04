@@ -18,9 +18,14 @@ nor_municip_map_b2019_default_sf
 
 ## Format
 
+Each dataset is an `sf` data frame with one row per municipality:
+
 - geometry:
 
-  MULTIPOLYGON geometry column (CRS: WGS84 / EPSG:4326).
+  MULTIPOLYGON geometry column. Geographic coordinates on WGS84
+  (`"+proj=longlat +datum=WGS84 +no_defs"`), which sf treats as equal to
+  EPSG:4326. The objects carry no EPSG authority code, so
+  `sf::st_crs(x)$epsg` is `NA`.
 
 - location_code:
 
@@ -38,7 +43,25 @@ Kartverket / Geonorge <https://www.geonorge.no/>. License: CC BY 4.0.
 
 ## Details
 
-Borders for 2024, 2020, and 2019 are provided.
+Borders for 2024, 2020, and 2019 are provided, in the default layout
+only, holding 356, 356 and 422 municipalities respectively. The 2024
+datasets carry the same Haram gap as the data.table versions; see
+[`nor_municip_map_bxxxx_default_dt`](https://niphr.github.io/csmaps/reference/nor_municip_map_bxxxx_default_dt.md).
+
+## See also
+
+[`vignette("sf_interactive", package = "csmaps")`](https://niphr.github.io/csmaps/articles/sf_interactive.md)
+shows the sf-plus- leaflet workflow, but on the county sf dataset. No
+vignette uses a municipality sf dataset.
+
+Other municipality maps:
+[`nor_municip_map_bxxxx_default_dt`](https://niphr.github.io/csmaps/reference/nor_municip_map_bxxxx_default_dt.md),
+[`nor_municip_map_bxxxx_insert_oslo_dt`](https://niphr.github.io/csmaps/reference/nor_municip_map_bxxxx_insert_oslo_dt.md),
+[`nor_municip_map_bxxxx_split_dt`](https://niphr.github.io/csmaps/reference/nor_municip_map_bxxxx_split_dt.md)
+
+Other sf maps:
+[`nor_county_map_bxxxx_default_sf`](https://niphr.github.io/csmaps/reference/nor_county_map_bxxxx_default_sf.md),
+[`oslo_ward_map_bxxxx_default_sf`](https://niphr.github.io/csmaps/reference/oslo_ward_map_bxxxx_default_sf.md)
 
 ## Examples
 

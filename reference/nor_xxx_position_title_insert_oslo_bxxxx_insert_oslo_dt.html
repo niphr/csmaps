@@ -11,7 +11,7 @@ map dataset.'><meta property="og:image" content="https://niphr.github.io/csmaps/
 
     <a class="navbar-brand me-2" href="../index.html">csmaps</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2025.8.21</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.8.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,8 +76,7 @@ map dataset.</p>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-
-<dl><dt>long</dt>
+    <p>Each dataset is a one-row <code>data.table</code>:</p><dl><dt>long</dt>
 <dd><p>Longitude in decimal degrees (WGS84) for the label anchor.</p></dd>
 
 <dt>lat</dt>
@@ -91,6 +90,25 @@ map dataset.</p>
     <div class="section level2">
     <h2 id="source">Source<a class="anchor" aria-label="anchor" href="#source"></a></h2>
     <p>Derived from the insert-Oslo layout coordinates; no external source.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Datasets are provided for 2024, 2020, 2019 and 2017. All four are identical
+and hold the single coordinate longitude 19.75, latitude 64.5, because the
+magnified Oslo copy sits in the same place in every insert-Oslo map. The
+coordinate is above that copy, which spans longitude 17.99 to 23.08 and
+latitude 60.39 to 63.96.</p>
+<p>The label is granularity-free, which is what <code>xxx</code> in the name means:
+the same coordinate serves the county and the municipality insert-Oslo maps.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="../articles/layout.html">vignette("layout", package = "csmaps")</a></code> places this label on
+<code>nor_county_map_b2024_insert_oslo_dt</code>. No vignette uses the 2020, 2019
+or 2017 datasets.</p>
+<p>Other insert-Oslo layout datasets:
+<code><a href="nor_county_map_bxxxx_insert_oslo_dt.html">nor_county_map_bxxxx_insert_oslo_dt</a></code>,
+<code><a href="nor_municip_map_bxxxx_insert_oslo_dt.html">nor_municip_map_bxxxx_insert_oslo_dt</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -128,7 +146,7 @@ map dataset.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

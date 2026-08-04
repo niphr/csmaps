@@ -11,7 +11,7 @@ libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0)."><me
 
     <a class="navbar-brand me-2" href="../index.html">csmaps</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2025.8.21</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.8.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -84,21 +84,41 @@ libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).</p>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-
-<dl><dt>long</dt>
+    <p>The four <code>nor_county_map_*_default_dt</code> datasets are <code>data.table</code>s
+with one row per polygon vertex:</p><dl><dt>long</dt>
 <dd><p>Longitude in decimal degrees (WGS84).</p></dd>
 
 <dt>lat</dt>
 <dd><p>Latitude in decimal degrees (WGS84).</p></dd>
 
 <dt>order</dt>
-<dd><p>The order that this line should be plotted in.</p></dd>
+<dd><p>Integer draw order carried over from the source polygon
+  conversion. <code><a href="https://ggplot2.tidyverse.org/reference/geom_polygon.html" class="external-link">ggplot2::geom_polygon()</a></code> follows row order, so you rarely
+  need this column, and its values are not contiguous in every dataset.</p></dd>
 
 <dt>group</dt>
-<dd><p>Polygon group identifier; use as the <code>group</code> aesthetic in ggplot2.</p></dd>
+<dd><p>Factor, one level per closed polygon ring; use as the
+  <code>group</code> aesthetic in ggplot2. Several rings can share one
+  <code>location_code</code>.</p></dd>
 
 <dt>location_code</dt>
 <dd><p>County code (e.g. <code>"county_nor03"</code>).</p></dd>
+
+
+</dl><p>The four <code>nor_county_position_geolabels_*_default_dt</code> datasets are
+<code>data.table</code>s with one row per county:</p><dl><dt>location_code</dt>
+<dd><p>County code (e.g. <code>"county_nor03"</code>).</p></dd>
+
+<dt>long</dt>
+<dd><p>Longitude in decimal degrees (WGS84) of the label anchor.</p></dd>
+
+<dt>lat</dt>
+<dd><p>Latitude in decimal degrees (WGS84) of the label anchor.</p></dd>
+
+<dt>repel</dt>
+<dd><p>Logical layout flag. Draw the <code>TRUE</code> rows with
+  <code><a href="https://ggrepel.slowkow.com/reference/geom_text_repel.html" class="external-link">ggrepel::geom_label_repel()</a></code> and the <code>FALSE</code> rows with
+  <code><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">ggplot2::geom_label()</a></code>.</p></dd>
 
 
 </dl><p>An object of class <code>data.table</code> (inherits from <code>data.frame</code>) with 4479 rows and 5 columns.</p>
@@ -115,7 +135,22 @@ libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Borders for 2024, 2020, 2019, and 2017 are provided.</p>
+    <p>Borders for 2024, 2020, 2019, and 2017 are provided. The number of counties
+differs by border year: 15 in 2024, 11 in 2020, 18 in 2019, and 19 in 2017.</p>
+<p>Each border year has a polygon table (<code>nor_county_map_*</code>) and a label
+table (<code>nor_county_position_geolabels_*</code>). The two hold the same set of
+<code>location_code</code> values, but different columns.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="../articles/csmaps.html">vignette("csmaps", package = "csmaps")</a></code> draws this map, and
+<code><a href="../articles/layout.html">vignette("layout", package = "csmaps")</a></code> explains the naming scheme.
+Both use <code>nor_county_map_b2024_default_dt</code>. No vignette uses the 2020,
+2019 or 2017 datasets, or any label dataset on this page.</p>
+<p>Other county maps:
+<code><a href="nor_county_map_bxxxx_default_sf.html">nor_county_map_bxxxx_default_sf</a></code>,
+<code><a href="nor_county_map_bxxxx_insert_oslo_dt.html">nor_county_map_bxxxx_insert_oslo_dt</a></code>,
+<code><a href="nor_county_map_bxxxx_split_dt.html">nor_county_map_bxxxx_split_dt</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -192,7 +227,7 @@ libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

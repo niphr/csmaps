@@ -20,9 +20,14 @@ nor_county_map_b2017_default_sf
 
 ## Format
 
+Each dataset is an `sf` data frame with one row per county:
+
 - geometry:
 
-  MULTIPOLYGON geometry column (CRS: WGS84 / EPSG:4326).
+  MULTIPOLYGON geometry column. Geographic coordinates on WGS84
+  (`"+proj=longlat +datum=WGS84 +no_defs"`), which sf treats as equal to
+  EPSG:4326. The objects carry no EPSG authority code, so
+  `sf::st_crs(x)$epsg` is `NA`.
 
 - location_code:
 
@@ -43,7 +48,24 @@ Kartverket / Geonorge <https://www.geonorge.no/>. License: CC BY 4.0.
 
 ## Details
 
-Borders for 2024, 2020, 2019, and 2017 are provided.
+Borders for 2024, 2020, 2019, and 2017 are provided, in the default
+layout only. The number of counties differs by border year: 15 in 2024,
+11 in 2020, 18 in 2019, and 19 in 2017.
+
+## See also
+
+[`vignette("sf_interactive", package = "csmaps")`](https://niphr.github.io/csmaps/articles/sf_interactive.md)
+passes `nor_county_map_b2024_default_sf` to leaflet. No vignette uses
+the 2020, 2019 or 2017 sf datasets.
+
+Other county maps:
+[`nor_county_map_bxxxx_default_dt`](https://niphr.github.io/csmaps/reference/nor_county_map_bxxxx_default_dt.md),
+[`nor_county_map_bxxxx_insert_oslo_dt`](https://niphr.github.io/csmaps/reference/nor_county_map_bxxxx_insert_oslo_dt.md),
+[`nor_county_map_bxxxx_split_dt`](https://niphr.github.io/csmaps/reference/nor_county_map_bxxxx_split_dt.md)
+
+Other sf maps:
+[`nor_municip_map_bxxxx_default_sf`](https://niphr.github.io/csmaps/reference/nor_municip_map_bxxxx_default_sf.md),
+[`oslo_ward_map_bxxxx_default_sf`](https://niphr.github.io/csmaps/reference/oslo_ward_map_bxxxx_default_sf.md)
 
 ## Examples
 

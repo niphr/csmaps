@@ -11,7 +11,7 @@ libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0)."><me
 
     <a class="navbar-brand me-2" href="../index.html">csmaps</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2025.8.21</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.8.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,21 +76,38 @@ libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).</p>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-
-<dl><dt>long</dt>
+    <p><code>oslo_ward_map_b2024_default_dt</code> and
+<code>oslo_ward_map_b2020_default_dt</code> are <code>data.table</code>s with one row per
+polygon vertex:</p><dl><dt>long</dt>
 <dd><p>Longitude in decimal degrees (WGS84).</p></dd>
 
 <dt>lat</dt>
 <dd><p>Latitude in decimal degrees (WGS84).</p></dd>
 
 <dt>order</dt>
-<dd><p>The order that this line should be plotted in.</p></dd>
+<dd><p>Integer draw order carried over from the source polygon
+  conversion. <code><a href="https://ggplot2.tidyverse.org/reference/geom_polygon.html" class="external-link">ggplot2::geom_polygon()</a></code> follows row order, so you rarely
+  need this column.</p></dd>
 
 <dt>group</dt>
-<dd><p>Polygon group identifier; use as the <code>group</code> aesthetic in ggplot2.</p></dd>
+<dd><p>Factor, one level per closed polygon ring; use as the
+  <code>group</code> aesthetic in ggplot2. Here each ward has exactly one ring.</p></dd>
 
 <dt>location_code</dt>
 <dd><p>Ward code (e.g. <code>"wardoslo_nor030101"</code>).</p></dd>
+
+
+</dl><p><code>oslo_ward_position_geolabels_b2024_default_dt</code> and
+<code>oslo_ward_position_geolabels_b2020_default_dt</code> are <code>data.table</code>s
+with one row per ward. They carry no <code>repel</code> column, unlike the county
+label datasets:</p><dl><dt>location_code</dt>
+<dd><p>Ward code (e.g. <code>"wardoslo_nor030101"</code>).</p></dd>
+
+<dt>long</dt>
+<dd><p>Longitude in decimal degrees (WGS84) of the label anchor.</p></dd>
+
+<dt>lat</dt>
+<dd><p>Latitude in decimal degrees (WGS84) of the label anchor.</p></dd>
 
 
 </dl><p>An object of class <code>data.table</code> (inherits from <code>data.frame</code>) with 1372 rows and 5 columns.</p>
@@ -103,7 +120,24 @@ libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Borders provided for 2024, 2020.</p>
+    <p>Borders provided for 2024, 2020. Both hold the 15 wards
+<code>wardoslo_nor030101</code> to <code>wardoslo_nor030115</code>, one closed polygon
+ring each. The 2024 and 2020 objects are identical, for the maps and for the
+label datasets alike. Only the default layout is provided; there is no
+insert-Oslo or split ward map.</p>
+<p>Each border year has a polygon table (<code>oslo_ward_map_*</code>) and a label
+table (<code>oslo_ward_position_geolabels_*</code>). The two hold the same set of
+<code>location_code</code> values, but different columns.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
+    <div class="dont-index"><p><code><a href="../articles/layout.html">vignette("layout", package = "csmaps")</a></code> draws
+<code>oslo_ward_map_b2024_default_dt</code>, and
+<code><a href="../articles/customization.html">vignette("customization", package = "csmaps")</a></code> labels it with
+<code>oslo_ward_position_geolabels_b2024_default_dt</code>. No vignette uses the
+2020 datasets.</p>
+<p>Other Oslo ward maps:
+<code><a href="oslo_ward_map_bxxxx_default_sf.html">oslo_ward_map_bxxxx_default_sf</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -160,7 +194,7 @@ libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

@@ -4,11 +4,11 @@
 #' the "Oslo" text label should be placed when using an \code{_insert_oslo}
 #' map dataset.
 #'
-#' Datasets are provided for 2024, 2020, 2019 and 2017. All four are identical
-#' and hold the single coordinate longitude 19.75, latitude 64.5, because the
-#' magnified Oslo copy sits in the same place in every insert-Oslo map. The
-#' coordinate is above that copy, which spans longitude 17.99 to 23.08 and
-#' latitude 60.39 to 63.96.
+#' Datasets are provided for 2024, 2020, 2019 and 2017. All four are identical,
+#' because the magnified Oslo copy sits in the same place in every insert-Oslo
+#' map. Each holds the single coordinate longitude 19.75, latitude 64.5. That
+#' coordinate is above the magnified copy, which spans longitude 17.99 to 23.08
+#' and latitude 60.39 to 63.96.
 #'
 #' The label is granularity-free, which is what \code{xxx} in the name means:
 #' the same coordinate serves the county and the municipality insert-Oslo maps.

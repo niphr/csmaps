@@ -60,17 +60,17 @@ nor_municip_position_geolabels_b2020_default_dt
 nor_municip_position_geolabels_b2019_default_dt
 }
 \description{
-We conveniently package map datasets for Norwegian municipalities
-(taken from Geonorge) that can be used in ggplot2 without needing any geo
-libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
+We package the map datasets for Norwegian municipalities, taken from
+Geonorge, so that you can draw them in ggplot2 with no geolibrary. This
+data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
 Borders for 2024, 2020, and 2019 are provided, holding 356, 356 and 422
 municipalities respectively.
 
 The 2024 datasets are one municipality short of the official 2024 set of 357.
-Haram (\code{municip_nor1580}) was separated from \code{municip_nor1508} on
-1 January 2024, but it has no polygon here: the \code{municip_nor1508}
+Haram (\code{municip_nor1580}) separated from \code{municip_nor1508} on
+1 January 2024. It has no polygon here. The \code{municip_nor1508}
 coordinates are unchanged from \code{municip_nor1507} in the 2020 datasets,
 so the Haram area is still inside \code{municip_nor1508}.
 

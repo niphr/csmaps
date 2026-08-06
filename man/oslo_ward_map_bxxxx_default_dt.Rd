@@ -51,9 +51,9 @@ oslo_ward_position_geolabels_b2024_default_dt
 oslo_ward_position_geolabels_b2020_default_dt
 }
 \description{
-We conveniently package map datasets for Oslo wards (bydeler)
-(taken from Oslo municipality) that can be used in ggplot2 without needing any geo
-libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
+We package the map datasets for Oslo wards (bydeler), taken from Oslo
+municipality, so that you can draw them in ggplot2 with no geolibrary. This
+data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
 Borders provided for 2024, 2020. Both hold the 15 wards

@@ -4,16 +4,16 @@
 ## data.table ----
 #' Maps of Norwegian municipalities in data.table format
 #'
-#' We conveniently package map datasets for Norwegian municipalities
-#' (taken from Geonorge) that can be used in ggplot2 without needing any geo
-#' libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
+#' We package the map datasets for Norwegian municipalities, taken from
+#' Geonorge, so that you can draw them in ggplot2 with no geolibrary. This
+#' data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 #'
 #' Borders for 2024, 2020, and 2019 are provided, holding 356, 356 and 422
 #' municipalities respectively.
 #'
 #' The 2024 datasets are one municipality short of the official 2024 set of 357.
-#' Haram (\code{municip_nor1580}) was separated from \code{municip_nor1508} on
-#' 1 January 2024, but it has no polygon here: the \code{municip_nor1508}
+#' Haram (\code{municip_nor1580}) separated from \code{municip_nor1508} on
+#' 1 January 2024. It has no polygon here. The \code{municip_nor1508}
 #' coordinates are unchanged from \code{municip_nor1507} in the 2020 datasets,
 #' so the Haram area is still inside \code{municip_nor1508}.
 #'
@@ -112,9 +112,9 @@
 ## sf format ----
 #' Maps of Norwegian municipalities in sf format
 #'
-#' We conveniently package map datasets for Norwegian municipalities
-#' (taken from Geonorge) as simple features objects, suitable for use with the
-#' \pkg{sf} package and \code{ggplot2::geom_sf()}.
+#' We package the map datasets for Norwegian municipalities, taken from
+#' Geonorge, as simple features objects. They suit the \pkg{sf} package and
+#' \code{ggplot2::geom_sf()}.
 #' This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 #'
 #' Borders for 2024, 2020, and 2019 are provided, in the default layout only,
@@ -158,19 +158,19 @@
 
 #' Maps of Norwegian municipalities with an insert for Oslo in data.table format
 #'
-#' We conveniently package map datasets for Norwegian municipalities
-#' (taken from Geonorge) that can be used in ggplot2 without needing any geo
-#' libraries. Every municipality keeps its default position, and a magnified
-#' copy of the Oslo municipality is added in the blank area east of the mainland
-#' outline. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
+#' We package the map datasets for Norwegian municipalities, taken from
+#' Geonorge, so that you can draw them in ggplot2 with no geolibrary. Every
+#' municipality keeps its default position. The layout adds a magnified copy of
+#' the Oslo municipality in the blank area east of the mainland outline. This
+#' data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 #'
 #' Borders for 2024, 2020, and 2019 are provided, holding 356, 356 and 422
 #' municipalities respectively. The 2024 datasets carry the same Haram gap as
 #' the default layout; see \code{\link{nor_municip_map_bxxxx_default_dt}}.
 #'
 #' Oslo therefore appears twice. Both copies keep
-#' \code{location_code == "municip_nor0301"}; the magnified copy takes
-#' \code{group} levels that start with \code{"x"} and spans longitude 17.99 to
+#' \code{location_code == "municip_nor0301"}. The magnified copy takes
+#' \code{group} levels that start with \code{"x"}. It spans longitude 17.99 to
 #' 23.08 and latitude 60.39 to 63.96. It is the municipality outline, not the
 #' 15 city wards; for those, see
 #' \code{\link{oslo_ward_map_bxxxx_default_dt}}. Pair the dataset with
@@ -293,16 +293,16 @@
 
 #' Split map of Norwegian municipalities in data.table format
 #'
-#' We conveniently package map datasets for Norwegian municipalities
-#' (taken from Geonorge) that can be used in ggplot2 without needing any geo
-#' libraries. The split layout moves the far-northern municipalities down beside
-#' southern Norway, which cuts the whitespace that a full-length map leaves.
+#' We package the map datasets for Norwegian municipalities, taken from
+#' Geonorge, so that you can draw them in ggplot2 with no geolibrary. The
+#' split layout moves the far-northern municipalities down beside southern
+#' Norway. This cuts the whitespace that a full-length map leaves.
 #' This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 #'
 #' Borders for 2024 and 2020 are provided, each holding 356 municipalities. Both
 #' layouts move 80 of them. In 2024 those are the municipalities of Nordland
 #' (codes \code{municip_nor18xx}), Troms (\code{municip_nor55xx}) and Finnmark
-#' (\code{municip_nor56xx}); in 2020 they are Nordland
+#' (\code{municip_nor56xx}). In 2020 they are Nordland
 #' (\code{municip_nor18xx}) and Troms og Finnmark (\code{municip_nor54xx}).
 #' Every other municipality keeps its default coordinates. The package holds no
 #' Svalbard or Jan Mayen polygons, in this layout or any other.

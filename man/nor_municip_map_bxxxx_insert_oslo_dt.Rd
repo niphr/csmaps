@@ -60,11 +60,11 @@ nor_municip_position_geolabels_b2020_insert_oslo_dt
 nor_municip_position_geolabels_b2019_insert_oslo_dt
 }
 \description{
-We conveniently package map datasets for Norwegian municipalities
-(taken from Geonorge) that can be used in ggplot2 without needing any geo
-libraries. Every municipality keeps its default position, and a magnified
-copy of the Oslo municipality is added in the blank area east of the mainland
-outline. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
+We package the map datasets for Norwegian municipalities, taken from
+Geonorge, so that you can draw them in ggplot2 with no geolibrary. Every
+municipality keeps its default position. The layout adds a magnified copy of
+the Oslo municipality in the blank area east of the mainland outline. This
+data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
 Borders for 2024, 2020, and 2019 are provided, holding 356, 356 and 422
@@ -72,8 +72,8 @@ municipalities respectively. The 2024 datasets carry the same Haram gap as
 the default layout; see \code{\link{nor_municip_map_bxxxx_default_dt}}.
 
 Oslo therefore appears twice. Both copies keep
-\code{location_code == "municip_nor0301"}; the magnified copy takes
-\code{group} levels that start with \code{"x"} and spans longitude 17.99 to
+\code{location_code == "municip_nor0301"}. The magnified copy takes
+\code{group} levels that start with \code{"x"}. It spans longitude 17.99 to
 23.08 and latitude 60.39 to 63.96. It is the municipality outline, not the
 15 city wards; for those, see
 \code{\link{oslo_ward_map_bxxxx_default_dt}}. Pair the dataset with

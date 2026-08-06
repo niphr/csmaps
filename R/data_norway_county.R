@@ -4,9 +4,8 @@
 ## data.table ----
 #' Maps of Norwegian counties in data.table format
 #'
-#' We conveniently package map datasets for Norwegian counties
-#' (taken from Geonorge) that can be used in ggplot2 without needing any geo
-#' libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
+#' We package the map datasets for Norwegian counties, taken from Geonorge, so
+#' that you can draw them in ggplot2 with no geolibrary. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 #'
 #' Borders for 2024, 2020, 2019, and 2017 are provided. The number of counties
 #' differs by border year: 15 in 2024, 11 in 2020, 18 in 2019, and 19 in 2017.
@@ -129,9 +128,9 @@
 ## sf format ----
 #' Maps of Norwegian counties in sf format
 #'
-#' We conveniently package map datasets for Norwegian counties
-#' (taken from Geonorge) as simple features objects, suitable for use with the
-#' \pkg{sf} package and \code{ggplot2::geom_sf()}.
+#' We package the map datasets for Norwegian counties, taken from Geonorge, as
+#' simple features objects. They suit the \pkg{sf} package and
+#' \code{ggplot2::geom_sf()}.
 #' This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 #'
 #' Borders for 2024, 2020, 2019, and 2017 are provided, in the default layout
@@ -177,18 +176,18 @@
 
 #' Maps of Norwegian counties with an insert for Oslo in data.table format
 #'
-#' We conveniently package map datasets for Norwegian counties
-#' (taken from Geonorge) that can be used in ggplot2 without needing any geo
-#' libraries. Every county keeps its default position, and a magnified copy of
-#' Oslo is added in the blank area east of the mainland outline. This data is
+#' We package the map datasets for Norwegian counties, taken from Geonorge, so
+#' that you can draw them in ggplot2 with no geolibrary. Every county keeps
+#' its default position. The layout adds a magnified copy of Oslo in the blank
+#' area east of the mainland outline. This data is
 #' licensed under Creative Commons BY 4.0 (CC BY 4.0).
 #'
 #' Borders for 2024, 2020, 2019, and 2017 are provided. The number of counties
 #' differs by border year: 15 in 2024, 11 in 2020, 18 in 2019, and 19 in 2017.
 #'
 #' Oslo therefore appears twice. Both copies keep
-#' \code{location_code == "county_nor03"}; the magnified copy takes \code{group}
-#' levels that start with \code{"x"} and spans longitude 17.99 to 23.08 and
+#' \code{location_code == "county_nor03"}. The magnified copy takes \code{group}
+#' levels that start with \code{"x"}. It spans longitude 17.99 to 23.08 and
 #' latitude 60.39 to 63.96. Pair the dataset with
 #' \code{\link{nor_xxx_position_title_insert_oslo_bxxxx_insert_oslo_dt}}, which
 #' holds the coordinate for an "Oslo" caption above that copy.
@@ -339,11 +338,11 @@
 
 #' Split map of Norwegian counties in data.table format
 #'
-#' We conveniently package map datasets for Norwegian counties
-#' (taken from Geonorge) that can be used in ggplot2 without needing any geo
-#' libraries. The split layout moves the far-northern counties down beside
-#' southern Norway, which cuts the whitespace that a full-length map leaves, and
-#' it adds a magnified copy of Oslo in the lower left. This data is licensed
+#' We package the map datasets for Norwegian counties, taken from Geonorge, so
+#' that you can draw them in ggplot2 with no geolibrary. The split layout
+#' moves the far-northern counties down beside southern Norway. This cuts the
+#' whitespace that a full-length map leaves. The layout also adds a magnified
+#' copy of Oslo in the lower left. This data is licensed
 #' under Creative Commons BY 4.0 (CC BY 4.0).
 #'
 #' Borders for 2024 (15 counties) and 2020 (11 counties) are provided. The 2024
@@ -354,8 +353,8 @@
 #' Jan Mayen polygons, in this layout or any other.
 #'
 #' Oslo appears twice. Both copies keep
-#' \code{location_code == "county_nor03"}; the magnified copy takes \code{group}
-#' levels that start with \code{"x"} and spans longitude 0.74 to 3.52 and
+#' \code{location_code == "county_nor03"}. The magnified copy takes \code{group}
+#' levels that start with \code{"x"}. It spans longitude 0.74 to 3.52 and
 #' latitude 59.30 to 61.24. Draw a box and caption around it with
 #' \code{annotate_oslo_nor_map_bxxxx_split_dt()}.
 #'
@@ -470,9 +469,9 @@
 
 #' Annotate a split county map with an Oslo label box
 #'
-#' Returns two \code{ggplot2::annotate()} layers: a white rectangle spanning
-#' longitude 0.5 to 3.9 and latitude 58.9 to 61.4, and the text "Oslo" at
-#' longitude 2.2, latitude 59.15. Those bounds enclose the magnified Oslo copy
+#' Returns two \code{ggplot2::annotate()} layers. The first is a white rectangle
+#' that spans longitude 0.5 to 3.9 and latitude 58.9 to 61.4. The second is the
+#' text "Oslo" at longitude 2.2, latitude 59.15. Those bounds enclose the magnified Oslo copy
 #' in \code{nor_county_map_b2024_split_dt} and
 #' \code{nor_county_map_b2020_split_dt}. Add the list to a \pkg{ggplot2} plot
 #' with \code{+}, before the \code{geom_polygon()} that draws the map.

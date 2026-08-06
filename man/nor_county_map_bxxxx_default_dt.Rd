@@ -72,9 +72,8 @@ nor_county_position_geolabels_b2019_default_dt
 nor_county_position_geolabels_b2017_default_dt
 }
 \description{
-We conveniently package map datasets for Norwegian counties
-(taken from Geonorge) that can be used in ggplot2 without needing any geo
-libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
+We package the map datasets for Norwegian counties, taken from Geonorge, so
+that you can draw them in ggplot2 with no geolibrary. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{
 Borders for 2024, 2020, 2019, and 2017 are provided. The number of counties

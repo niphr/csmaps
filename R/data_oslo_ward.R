@@ -2,9 +2,9 @@
 
 #' Map of Oslo wards (bydeler) in data.table format
 #'
-#' We conveniently package map datasets for Oslo wards (bydeler)
-#' (taken from Oslo municipality) that can be used in ggplot2 without needing any geo
-#' libraries. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
+#' We package the map datasets for Oslo wards (bydeler), taken from Oslo
+#' municipality, so that you can draw them in ggplot2 with no geolibrary. This
+#' data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 #'
 #' Borders provided for 2024, 2020. Both hold the 15 wards
 #' \code{wardoslo_nor030101} to \code{wardoslo_nor030115}, one closed polygon
@@ -101,9 +101,9 @@
 
 #' Map of Oslo wards (bydeler) in sf format
 #'
-#' We conveniently package map datasets for Oslo wards (bydeler)
-#' (taken from Oslo municipality) as simple features objects, suitable for use
-#' with the \pkg{sf} package and \code{ggplot2::geom_sf()}.
+#' We package the map datasets for Oslo wards (bydeler), taken from Oslo
+#' municipality, as simple features objects. They suit the \pkg{sf} package and
+#' \code{ggplot2::geom_sf()}.
 #' This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 #'
 #' Borders provided for 2024, 2020, in the default layout only. Both hold the

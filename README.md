@@ -5,7 +5,7 @@
 
 ## Overview 
 
-[csmaps](https://niphr.github.io/csmaps/) provides preformatted maps of Norway that generally do not need geolibraries. It helps public health reporting purposes for different geographic levels in Norway.
+[csmaps](https://niphr.github.io/csmaps/) provides preformatted maps of Norway that generally do not need geolibraries. It supports public health reporting at different geographic levels in Norway.
 
 The following geographic granularities are included: 
 
@@ -15,7 +15,7 @@ The following geographic granularities are included:
 
 * City ward (only for Oslo)
 
-It is convenient to visualize maps with additional information, either using text labels or color palettes.
+You can add information to a map with text labels or with color palettes.
 
 ## Installation
 

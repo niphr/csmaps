@@ -27,9 +27,9 @@ oslo_ward_map_b2020_default_sf
 oslo_ward_map_b2024_default_sf
 }
 \description{
-We conveniently package map datasets for Oslo wards (bydeler)
-(taken from Oslo municipality) as simple features objects, suitable for use
-with the \pkg{sf} package and \code{ggplot2::geom_sf()}.
+We package the map datasets for Oslo wards (bydeler), taken from Oslo
+municipality, as simple features objects. They suit the \pkg{sf} package and
+\code{ggplot2::geom_sf()}.
 This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 }
 \details{

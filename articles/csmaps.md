@@ -1,18 +1,19 @@
 # Introduction
 
-`csmaps` ships the geometry of Norway as plain `data.table` objects, so
-you can draw choropleth maps with ggplot2 alone, without `sf`, GDAL, or
-any other geo-library. It is part of the [Core
-Surveillance](https://niphr.github.io) family of R packages, and covers
-counties, municipalities, and Oslo’s city wards across four
-redistricting years (2017, 2019, 2020, and 2024).
+`csmaps` ships the geometry of Norway as plain `data.table` objects. You
+can draw choropleth maps with ggplot2 alone, without `sf`, GDAL, or any
+other geolibrary.
+
+`csmaps` is part of the [Core Surveillance](https://niphr.github.io)
+family of R packages. It covers counties, municipalities, and Oslo’s
+city wards across four redistricting years (2017, 2019, 2020 and 2024).
 
 ## What csmaps saves you
 
-Drawing a map in R usually means installing a geolibrary stack first —
-`sf`, and under it GDAL, PROJ and GEOS — then reading a shapefile and
-converting it. csmaps skips all of that. The polygons are already parsed
-and already simplified, and they are stored as tables of longitude and
+To draw a map in R you usually install a geolibrary stack first: `sf`,
+and under it GDAL, PROJ and GEOS. You then read a shapefile and convert
+it. csmaps skips all of that. The polygons are already parsed and
+already simplified, and they are stored as tables of longitude and
 latitude points. One [`library()`](https://rdrr.io/r/base/library.html)
 call and you are drawing.
 
@@ -25,7 +26,7 @@ no system dependencies.
 csmaps is almost all data. It exports one function,
 [`annotate_oslo_nor_map_bxxxx_split_dt()`](https://niphr.github.io/csmaps/reference/nor_county_map_bxxxx_split_dt.md);
 everything else is a dataset. The names follow a single pattern, so you
-can build the name you want instead of hunting for it:
+can build the name you want instead of searching for it:
 
     <area>_<content>_b<year>_<layout>_<type>
 
@@ -58,10 +59,10 @@ head(sort(items), 3)
   is 0.45 degrees of longitude wide, too small to read at national
   scale.
 - **`split`** — the three northern counties (Nordland, Troms and
-  Finnmark) are moved down beside southern Norway, which brings the
-  northern edge of the map from 71.2 degrees north to 65.7. No other
-  region is repositioned. The county split map also carries the
-  magnified Oslo copy; the municipality one does not.
+  Finnmark) move down beside southern Norway. This brings the northern
+  edge of the map from 71.2 degrees north to 65.7. No other region
+  moves. The county split map also carries the magnified Oslo copy. The
+  municipality split map does not.
 
 csmaps holds no Svalbard and no Jan Mayen, so no layout moves them.
 

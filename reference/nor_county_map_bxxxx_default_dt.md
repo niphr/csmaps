@@ -1,8 +1,8 @@
 # Maps of Norwegian counties in data.table format
 
-We conveniently package map datasets for Norwegian counties (taken from
-Geonorge) that can be used in ggplot2 without needing any geo libraries.
-This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
+We package the map datasets for Norwegian counties, taken from Geonorge,
+so that you can draw them in ggplot2 with no geolibrary. This data is
+licensed under Creative Commons BY 4.0 (CC BY 4.0).
 
 ## Usage
 

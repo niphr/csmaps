@@ -1,10 +1,10 @@
 # Maps of Norwegian counties with an insert for Oslo in data.table format
 
-We conveniently package map datasets for Norwegian counties (taken from
-Geonorge) that can be used in ggplot2 without needing any geo libraries.
-Every county keeps its default position, and a magnified copy of Oslo is
-added in the blank area east of the mainland outline. This data is
-licensed under Creative Commons BY 4.0 (CC BY 4.0).
+We package the map datasets for Norwegian counties, taken from Geonorge,
+so that you can draw them in ggplot2 with no geolibrary. Every county
+keeps its default position. The layout adds a magnified copy of Oslo in
+the blank area east of the mainland outline. This data is licensed under
+Creative Commons BY 4.0 (CC BY 4.0).
 
 ## Usage
 
@@ -109,8 +109,8 @@ counties differs by border year: 15 in 2024, 11 in 2020, 18 in 2019, and
 19 in 2017.
 
 Oslo therefore appears twice. Both copies keep
-`location_code == "county_nor03"`; the magnified copy takes `group`
-levels that start with `"x"` and spans longitude 17.99 to 23.08 and
+`location_code == "county_nor03"`. The magnified copy takes `group`
+levels that start with `"x"`. It spans longitude 17.99 to 23.08 and
 latitude 60.39 to 63.96. Pair the dataset with
 [`nor_xxx_position_title_insert_oslo_bxxxx_insert_oslo_dt`](https://niphr.github.io/csmaps/reference/nor_xxx_position_title_insert_oslo_bxxxx_insert_oslo_dt.md),
 which holds the coordinate for an "Oslo" caption above that copy.

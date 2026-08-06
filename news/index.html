@@ -55,8 +55,24 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2026.8.6" id="version-202686">Version 2026.8.6<a class="anchor" aria-label="anchor" href="#version-202686"></a></h2>
 <div class="section level3">
+<h3 id="licensing-2026-8-6">Licensing<a class="anchor" aria-label="anchor" href="#licensing-2026-8-6"></a></h3>
+<ul><li>The copyright holder is now <strong>Folkehelseinstituttet</strong>. It read “Core Surveillance”, which names the package family rather than a legal entity.</li>
+<li>
+<code>DESCRIPTION</code> <code>Authors@R</code> now declares that holder with <code>role = "cph"</code>. It declared no copyright holder at all, and neither did any other package in the fleet. Nothing in <code>R CMD check</code> reports that.</li>
+<li>The copyright year is now 2026. It read 2023.</li>
+<li>
+<code>CLAUDE.md</code> now carries a Licensing section, so the year gets checked rather than silently ageing.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="documentation-2026-8-6">Documentation<a class="anchor" aria-label="anchor" href="#documentation-2026-8-6"></a></h3>
-<ul><li>Added a get-started overview to the front of <code>vignettes/csmaps.Rmd</code>, the vignette pkgdown promotes to “Get started”. It says what the package is for, gives the <code>&lt;area&gt;_&lt;content&gt;_b&lt;year&gt;_&lt;layout&gt;_&lt;type&gt;</code> rule for constructing a dataset name, describes the three layouts in one line each, and records the two coverage limits: <code>sf</code> objects exist for the <code>default</code> layout only, and the 2024 municipality maps hold 356 municipalities.</li>
+<ul><li>Added a get-started overview to the front of <code>vignettes/csmaps.Rmd</code>, the vignette pkgdown promotes to “Get started”. The overview covers four things:
+<ul><li>What the package is for.</li>
+<li>The <code>&lt;area&gt;_&lt;content&gt;_b&lt;year&gt;_&lt;layout&gt;_&lt;type&gt;</code> rule for building a dataset name.</li>
+<li>The three layouts, one line each.</li>
+<li>The two coverage limits. <code>sf</code> objects exist for the <code>default</code> layout only, and the 2024 municipality maps hold 356 municipalities.</li>
+</ul></li>
+<li>Rewrote the roxygen prose, the four vignettes and <code>README.md</code> to the house technical-prose standard (ASD-STE100, Simplified Technical English). Sentences over 25 words are now zero in <code>R/</code>, zero in the four vignettes, zero in <code>README.md</code> and zero in <code>index.md</code>. No claim changed.</li>
+<li>Made two repeated terms consistent. Every dataset help page now opens with the same sentence, without the ornamental “conveniently”. Prose says “geolibrary”, the spelling the DESCRIPTION Title uses, in place of the mixed “geo-library”.</li>
 </ul></div>
 </div>
     <div class="section level2">

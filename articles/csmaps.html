@@ -95,18 +95,18 @@ White, Chi Zhang</h4>
     
     
 <p><code>csmaps</code> ships the geometry of Norway as plain
-<code>data.table</code> objects, so you can draw choropleth maps with
-ggplot2 alone, without <code>sf</code>, GDAL, or any other geo-library.
-It is part of the <a href="https://niphr.github.io" class="external-link">Core
-Surveillance</a> family of R packages, and covers counties,
-municipalities, and Oslo’s city wards across four redistricting years
-(2017, 2019, 2020, and 2024).</p>
+<code>data.table</code> objects. You can draw choropleth maps with
+ggplot2 alone, without <code>sf</code>, GDAL, or any other
+geolibrary.</p>
+<p><code>csmaps</code> is part of the <a href="https://niphr.github.io" class="external-link">Core Surveillance</a> family of R
+packages. It covers counties, municipalities, and Oslo’s city wards
+across four redistricting years (2017, 2019, 2020 and 2024).</p>
 <div class="section level2">
 <h2 id="what-csmaps-saves-you">What csmaps saves you<a class="anchor" aria-label="anchor" href="#what-csmaps-saves-you"></a>
 </h2>
-<p>Drawing a map in R usually means installing a geolibrary stack first
-— <code>sf</code>, and under it GDAL, PROJ and GEOS — then reading a
-shapefile and converting it. csmaps skips all of that. The polygons are
+<p>To draw a map in R you usually install a geolibrary stack first:
+<code>sf</code>, and under it GDAL, PROJ and GEOS. You then read a
+shapefile and convert it. csmaps skips all of that. The polygons are
 already parsed and already simplified, and they are stored as tables of
 longitude and latitude points. One <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library()</a></code> call and you
 are drawing.</p>
@@ -120,7 +120,7 @@ with no system dependencies.</p>
 <p>csmaps is almost all data. It exports one function,
 <code><a href="../reference/nor_county_map_bxxxx_split_dt.html">annotate_oslo_nor_map_bxxxx_split_dt()</a></code>; everything else is
 a dataset. The names follow a single pattern, so you can build the name
-you want instead of hunting for it:</p>
+you want instead of searching for it:</p>
 <pre><code>&lt;area&gt;_&lt;content&gt;_b&lt;year&gt;_&lt;layout&gt;_&lt;type&gt;</code></pre>
 <table class="table">
 <colgroup>
@@ -192,10 +192,10 @@ of the mainland. Oslo is 0.45 degrees of longitude wide, too small to
 read at national scale.</li>
 <li>
 <strong><code>split</code></strong> — the three northern counties
-(Nordland, Troms and Finnmark) are moved down beside southern Norway,
-which brings the northern edge of the map from 71.2 degrees north to
-65.7. No other region is repositioned. The county split map also carries
-the magnified Oslo copy; the municipality one does not.</li>
+(Nordland, Troms and Finnmark) move down beside southern Norway. This
+brings the northern edge of the map from 71.2 degrees north to 65.7. No
+other region moves. The county split map also carries the magnified Oslo
+copy. The municipality split map does not.</li>
 </ul>
 <p>csmaps holds no Svalbard and no Jan Mayen, so no layout moves
 them.</p>

@@ -1,10 +1,10 @@
 # Split map of Norwegian municipalities in data.table format
 
-We conveniently package map datasets for Norwegian municipalities (taken
-from Geonorge) that can be used in ggplot2 without needing any geo
-libraries. The split layout moves the far-northern municipalities down
-beside southern Norway, which cuts the whitespace that a full-length map
-leaves. This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
+We package the map datasets for Norwegian municipalities, taken from
+Geonorge, so that you can draw them in ggplot2 with no geolibrary. The
+split layout moves the far-northern municipalities down beside southern
+Norway. This cuts the whitespace that a full-length map leaves. This
+data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 
 ## Usage
 
@@ -54,7 +54,7 @@ Kartverket / Geonorge <https://www.geonorge.no/>. License: CC BY 4.0.
 Borders for 2024 and 2020 are provided, each holding 356 municipalities.
 Both layouts move 80 of them. In 2024 those are the municipalities of
 Nordland (codes `municip_nor18xx`), Troms (`municip_nor55xx`) and
-Finnmark (`municip_nor56xx`); in 2020 they are Nordland
+Finnmark (`municip_nor56xx`). In 2020 they are Nordland
 (`municip_nor18xx`) and Troms og Finnmark (`municip_nor54xx`). Every
 other municipality keeps its default coordinates. The package holds no
 Svalbard or Jan Mayen polygons, in this layout or any other.

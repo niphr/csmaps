@@ -1,8 +1,7 @@
 # Maps of Norwegian counties in sf format
 
-We conveniently package map datasets for Norwegian counties (taken from
-Geonorge) as simple features objects, suitable for use with the sf
-package and
+We package the map datasets for Norwegian counties, taken from Geonorge,
+as simple features objects. They suit the sf package and
 [`ggplot2::geom_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html).
 This data is licensed under Creative Commons BY 4.0 (CC BY 4.0).
 

@@ -2,15 +2,39 @@
 
 ## Version 2026.8.6
 
+### Licensing
+
+- The copyright holder is now **Folkehelseinstituttet**. It read “Core
+  Surveillance”, which names the package family rather than a legal
+  entity.
+- `DESCRIPTION` `Authors@R` now declares that holder with
+  `role = "cph"`. It declared no copyright holder at all, and neither
+  did any other package in the fleet. Nothing in `R CMD check` reports
+  that.
+- The copyright year is now 2026. It read 2023.
+- `CLAUDE.md` now carries a Licensing section, so the year gets checked
+  rather than silently ageing.
+
 ### Documentation
 
 - Added a get-started overview to the front of `vignettes/csmaps.Rmd`,
-  the vignette pkgdown promotes to “Get started”. It says what the
-  package is for, gives the `<area>_<content>_b<year>_<layout>_<type>`
-  rule for constructing a dataset name, describes the three layouts in
-  one line each, and records the two coverage limits: `sf` objects exist
-  for the `default` layout only, and the 2024 municipality maps hold 356
-  municipalities.
+  the vignette pkgdown promotes to “Get started”. The overview covers
+  four things:
+  - What the package is for.
+  - The `<area>_<content>_b<year>_<layout>_<type>` rule for building a
+    dataset name.
+  - The three layouts, one line each.
+  - The two coverage limits. `sf` objects exist for the `default` layout
+    only, and the 2024 municipality maps hold 356 municipalities.
+- Rewrote the roxygen prose, the four vignettes and `README.md` to the
+  house technical-prose standard (ASD-STE100, Simplified Technical
+  English). Sentences over 25 words are now zero in `R/`, zero in the
+  four vignettes, zero in `README.md` and zero in `index.md`. No claim
+  changed.
+- Made two repeated terms consistent. Every dataset help page now opens
+  with the same sentence, without the ornamental “conveniently”. Prose
+  says “geolibrary”, the spelling the DESCRIPTION Title uses, in place
+  of the mixed “geo-library”.
 
 ## Version 2026.8.4
 

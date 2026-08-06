@@ -44,9 +44,9 @@ Derived from the insert-Oslo layout coordinates; no external source.
 ## Details
 
 Datasets are provided for 2024, 2020, 2019 and 2017. All four are
-identical and hold the single coordinate longitude 19.75, latitude 64.5,
-because the magnified Oslo copy sits in the same place in every
-insert-Oslo map. The coordinate is above that copy, which spans
+identical, because the magnified Oslo copy sits in the same place in
+every insert-Oslo map. Each holds the single coordinate longitude 19.75,
+latitude 64.5. That coordinate is above the magnified copy, which spans
 longitude 17.99 to 23.08 and latitude 60.39 to 63.96.
 
 The label is granularity-free, which is what `xxx` in the name means:

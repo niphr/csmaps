@@ -1,11 +1,11 @@
 # Maps of Norwegian municipalities with an insert for Oslo in data.table format
 
-We conveniently package map datasets for Norwegian municipalities (taken
-from Geonorge) that can be used in ggplot2 without needing any geo
-libraries. Every municipality keeps its default position, and a
-magnified copy of the Oslo municipality is added in the blank area east
-of the mainland outline. This data is licensed under Creative Commons BY
-4.0 (CC BY 4.0).
+We package the map datasets for Norwegian municipalities, taken from
+Geonorge, so that you can draw them in ggplot2 with no geolibrary. Every
+municipality keeps its default position. The layout adds a magnified
+copy of the Oslo municipality in the blank area east of the mainland
+outline. This data is licensed under Creative Commons BY 4.0 (CC BY
+4.0).
 
 ## Usage
 
@@ -95,8 +95,8 @@ as the default layout; see
 [`nor_municip_map_bxxxx_default_dt`](https://niphr.github.io/csmaps/reference/nor_municip_map_bxxxx_default_dt.md).
 
 Oslo therefore appears twice. Both copies keep
-`location_code == "municip_nor0301"`; the magnified copy takes `group`
-levels that start with `"x"` and spans longitude 17.99 to 23.08 and
+`location_code == "municip_nor0301"`. The magnified copy takes `group`
+levels that start with `"x"`. It spans longitude 17.99 to 23.08 and
 latitude 60.39 to 63.96. It is the municipality outline, not the 15 city
 wards; for those, see
 [`oslo_ward_map_bxxxx_default_dt`](https://niphr.github.io/csmaps/reference/oslo_ward_map_bxxxx_default_dt.md).

@@ -14,10 +14,12 @@ library(data.table)
 library(magrittr)
 ```
 
-This vignette covers colouring regions (either automatically by
-`location_code` or with your own categories), adding labels, and
-enriching a map with outside data such as population figures from
-`csdata`.
+This vignette covers three tasks:
+
+- Color the regions, either automatically by `location_code` or with
+  your own categories.
+- Add text labels to a map.
+- Add outside data to a map, such as population figures from `csdata`.
 
 ## Colored maps
 

@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">csmaps</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.8.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.8.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -102,12 +102,150 @@ Surveillance</a> family of R packages, and covers counties,
 municipalities, and Oslo’s city wards across four redistricting years
 (2017, 2019, 2020, and 2024).</p>
 <div class="section level2">
+<h2 id="what-csmaps-saves-you">What csmaps saves you<a class="anchor" aria-label="anchor" href="#what-csmaps-saves-you"></a>
+</h2>
+<p>Drawing a map in R usually means installing a geolibrary stack first
+— <code>sf</code>, and under it GDAL, PROJ and GEOS — then reading a
+shapefile and converting it. csmaps skips all of that. The polygons are
+already parsed and already simplified, and they are stored as tables of
+longitude and latitude points. One <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library()</a></code> call and you
+are drawing.</p>
+<p>That is the reason the package exists. On a locked-down work machine,
+or in a container you want to keep small, csmaps is a plain R package
+with no system dependencies.</p>
+</div>
+<div class="section level2">
+<h2 id="choosing-a-dataset">Choosing a dataset<a class="anchor" aria-label="anchor" href="#choosing-a-dataset"></a>
+</h2>
+<p>csmaps is almost all data. It exports one function,
+<code><a href="../reference/nor_county_map_bxxxx_split_dt.html">annotate_oslo_nor_map_bxxxx_split_dt()</a></code>; everything else is
+a dataset. The names follow a single pattern, so you can build the name
+you want instead of hunting for it:</p>
+<pre><code>&lt;area&gt;_&lt;content&gt;_b&lt;year&gt;_&lt;layout&gt;_&lt;type&gt;</code></pre>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>part</th>
+<th>values</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>area</code></td>
+<td>
+<code>nor_county</code>, <code>nor_municip</code>,
+<code>oslo_ward</code> (<code>nor_xxx</code> = not tied to one
+area)</td>
+</tr>
+<tr class="even">
+<td><code>content</code></td>
+<td>
+<code>map</code> (the polygons), <code>position_geolabels</code>
+(one label point per region), <code>position_title_insert_oslo</code>
+(where to place the “Oslo” label on an inset map)</td>
+</tr>
+<tr class="odd">
+<td><code>b&lt;year&gt;</code></td>
+<td>
+<code>b2017</code>, <code>b2019</code>, <code>b2020</code>,
+<code>b2024</code> — the borders in force that year</td>
+</tr>
+<tr class="even">
+<td><code>layout</code></td>
+<td>
+<code>default</code>, <code>insert_oslo</code>,
+<code>split</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code>type</code></td>
+<td>
+<code>dt</code> (a <code>data.table</code>) or <code>sf</code> (an
+<code>sf</code> object)</td>
+</tr>
+</tbody>
+</table>
+<p>So the 2024 municipality polygons, as a <code>data.table</code>, are
+<code>nor_municip_map_b2024_default_dt</code>. Not every combination
+exists; list them:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">items</span> <span class="op">&lt;-</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span>package <span class="op">=</span> <span class="st">"csmaps"</span><span class="op">)</span><span class="op">$</span><span class="va">results</span><span class="op">[</span>, <span class="st">"Item"</span><span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">items</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 51</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="va">items</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "nor_county_map_b2017_default_dt"     "nor_county_map_b2017_default_sf"    </span></span>
+<span><span class="co">#&gt; [3] "nor_county_map_b2017_insert_oslo_dt"</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="the-three-layouts">The three layouts<a class="anchor" aria-label="anchor" href="#the-three-layouts"></a>
+</h2>
+<ul>
+<li>
+<strong><code>default</code></strong> — Norway drawn where it
+is.</li>
+<li>
+<strong><code>insert_oslo</code></strong> — the default map, plus a
+copy of Oslo magnified about 11 times and placed in the blank area east
+of the mainland. Oslo is 0.45 degrees of longitude wide, too small to
+read at national scale.</li>
+<li>
+<strong><code>split</code></strong> — the three northern counties
+(Nordland, Troms and Finnmark) are moved down beside southern Norway,
+which brings the northern edge of the map from 71.2 degrees north to
+65.7. No other region is repositioned. The county split map also carries
+the magnified Oslo copy; the municipality one does not.</li>
+</ul>
+<p>csmaps holds no Svalbard and no Jan Mayen, so no layout moves
+them.</p>
+</div>
+<div class="section level2">
+<h2 id="two-limits-worth-knowing">Two limits worth knowing<a class="anchor" aria-label="anchor" href="#two-limits-worth-knowing"></a>
+</h2>
+<p><strong><code>sf</code> objects exist for the <code>default</code>
+layout only.</strong> There is no <code>split</code> or
+<code>insert_oslo</code> <code>sf</code> dataset:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">layout</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"_(dt|sf)$"</span>, <span class="st">""</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"^.*_b[0-9]{4}_"</span>, <span class="st">""</span>, <span class="va">items</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">type</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"^.*_"</span>, <span class="st">""</span>, <span class="va">items</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">layout</span>, <span class="va">type</span><span class="op">)</span></span>
+<span><span class="co">#&gt;              type</span></span>
+<span><span class="co">#&gt; layout        dt sf</span></span>
+<span><span class="co">#&gt;   default     18  9</span></span>
+<span><span class="co">#&gt;   insert_oslo 18  0</span></span>
+<span><span class="co">#&gt;   split        6  0</span></span></code></pre></div>
+<p><strong>The 2024 municipality maps hold 356 municipalities, where
+csdata lists 357.</strong> Haram (<code>municip_nor1580</code>)
+separated from Ålesund on 1 January 2024 but has no polygon here, so
+Haram is still drawn inside Ålesund (<code>municip_nor1508</code>):</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">codes</span> <span class="op">&lt;-</span> <span class="fu">csmaps</span><span class="fu">::</span><span class="va"><a href="../reference/nor_municip_map_bxxxx_default_dt.html">nor_municip_map_b2024_default_dt</a></span><span class="op">$</span><span class="va">location_code</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">codes</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 356</span></span>
+<span><span class="st">"municip_nor1580"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">codes</span></span>
+<span><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="how-it-fits-with-csdata">How it fits with csdata<a class="anchor" aria-label="anchor" href="#how-it-fits-with-csdata"></a>
+</h2>
+<p><code>location_code</code> carries csdata’s codes exactly —
+<code>county_nor03</code>, <code>municip_nor0301</code>,
+<code>wardoslo_nor030101</code> — so you can join a map to a csdata
+table with no crosswalk. csmaps itself needs no cs* package: it imports
+only data.table, ggplot2 and utils.</p>
+<p>For the split and inset maps in full, see the <em>Layout</em>
+vignette. To shade regions by your own numbers, see <em>Customize your
+maps</em>. For the <code>sf</code> datasets and leaflet, see
+<em>Interactive maps</em>.</p>
+</div>
+<div class="section level2">
 <h2 id="setup">Setup<a class="anchor" aria-label="anchor" href="#setup"></a>
 </h2>
 <p>Load csmaps alongside ggplot2 and data.table:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://niphr.github.io/csmaps/">csmaps</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; csmaps 2026.8.4</span></span>
+<span><span class="co">#&gt; csmaps 2026.8.6</span></span>
 <span><span class="co">#&gt; https://niphr.github.io/csmaps/</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span>
@@ -124,7 +262,7 @@ municipalities, and Oslo’s city wards across four redistricting years
 <p>Every map is a <code>data.table</code> of polygon coordinates, so you
 can hand it straight to <code><a href="https://ggplot2.tidyverse.org/reference/geom_polygon.html" class="external-link">geom_polygon()</a></code>. Here is the
 municipality map for the 2024 borders:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/copy.html" class="external-link">copy</a></span><span class="op">(</span><span class="fu">csmaps</span><span class="fu">::</span><span class="va"><a href="../reference/nor_municip_map_bxxxx_default_dt.html">nor_municip_map_b2024_default_dt</a></span><span class="op">)</span></span>
 <span><span class="va">q</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">q</span> <span class="op">&lt;-</span> <span class="va">q</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_polygon.html" class="external-link">geom_polygon</a></span><span class="op">(</span></span>
@@ -142,9 +280,9 @@ municipality map for the 2024 borders:</p>
 <span><span class="va">q</span> <span class="op">&lt;-</span> <span class="va">q</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_map.html" class="external-link">coord_quickmap</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">q</span> <span class="op">&lt;-</span> <span class="va">q</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Default layout"</span><span class="op">)</span></span>
 <span><span class="va">q</span></span></code></pre></div>
-<p><img src="csmaps_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="csmaps_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="576"></p>
 <p>The same code draws the counties; only the dataset changes:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/copy.html" class="external-link">copy</a></span><span class="op">(</span><span class="fu">csmaps</span><span class="fu">::</span><span class="va"><a href="../reference/nor_county_map_bxxxx_default_dt.html">nor_county_map_b2024_default_dt</a></span><span class="op">)</span></span>
 <span><span class="va">q</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">q</span> <span class="op">&lt;-</span> <span class="va">q</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_polygon.html" class="external-link">geom_polygon</a></span><span class="op">(</span></span>
@@ -162,7 +300,7 @@ municipality map for the 2024 borders:</p>
 <span><span class="va">q</span> <span class="op">&lt;-</span> <span class="va">q</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_map.html" class="external-link">coord_quickmap</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">q</span> <span class="op">&lt;-</span> <span class="va">q</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Default layout"</span><span class="op">)</span></span>
 <span><span class="va">q</span></span></code></pre></div>
-<p><img src="csmaps_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="csmaps_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="576"></p>
 </div>
 <div class="section level2">
 <h2 id="where-to-next">Where to next<a class="anchor" aria-label="anchor" href="#where-to-next"></a>

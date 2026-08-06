@@ -1,5 +1,17 @@
 # Changelog
 
+## Version 2026.8.6
+
+### Documentation
+
+- Added a get-started overview to the front of `vignettes/csmaps.Rmd`,
+  the vignette pkgdown promotes to “Get started”. It says what the
+  package is for, gives the `<area>_<content>_b<year>_<layout>_<type>`
+  rule for constructing a dataset name, describes the three layouts in
+  one line each, and records the two coverage limits: `sf` objects exist
+  for the `default` layout only, and the 2024 municipality maps hold 356
+  municipalities.
+
 ## Version 2026.8.4
 
 ### Documentation

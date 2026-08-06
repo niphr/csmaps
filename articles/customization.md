@@ -2,7 +2,7 @@
 
 ``` r
 library(csmaps)
-#> csmaps 2026.8.4
+#> csmaps 2026.8.6
 #> https://niphr.github.io/csmaps/
 library(ggplot2)
 library(data.table)

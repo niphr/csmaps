@@ -112,7 +112,7 @@ Load csmaps alongside ggplot2 and data.table:
 
 ``` r
 library(csmaps)
-#> csmaps 2026.8.6
+#> csmaps 2026.8.20
 #> https://niphr.github.io/csmaps/
 library(ggplot2)
 library(data.table)

@@ -20,13 +20,13 @@ Source:
 [`DESCRIPTION`](https://github.com/niphr/csmaps/blob/main/DESCRIPTION)
 
 White RA, Zhang C (2026). *csmaps: Preformatted Maps of Norway that
-Don't Need Geolibraries*. R package version 2026.8.6,
+Don't Need Geolibraries*. R package version 2026.8.20,
 <https://niphr.github.io/csmaps/>.
 
     @Manual{,
       title = {csmaps: Preformatted Maps of Norway that Don't Need Geolibraries},
       author = {Richard Aubrey White and Chi Zhang},
       year = {2026},
-      note = {R package version 2026.8.6},
+      note = {R package version 2026.8.20},
       url = {https://niphr.github.io/csmaps/},
     }

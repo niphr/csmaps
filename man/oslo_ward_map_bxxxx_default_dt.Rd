@@ -112,7 +112,7 @@ q
 \code{oslo_ward_position_geolabels_b2024_default_dt}. No vignette uses the
 2020 datasets.
 
-Other Oslo ward maps: 
+Other Oslo ward maps:
 \code{\link{oslo_ward_map_bxxxx_default_sf}}
 }
 \concept{Oslo ward maps}

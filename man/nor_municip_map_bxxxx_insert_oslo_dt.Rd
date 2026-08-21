@@ -150,12 +150,12 @@ q
 layout, but draws it with the county map. No vignette uses a municipality
 insert-Oslo dataset.
 
-Other municipality maps: 
+Other municipality maps:
 \code{\link{nor_municip_map_bxxxx_default_dt}},
 \code{\link{nor_municip_map_bxxxx_default_sf}},
 \code{\link{nor_municip_map_bxxxx_split_dt}}
 
-Other insert-Oslo layout datasets: 
+Other insert-Oslo layout datasets:
 \code{\link{nor_county_map_bxxxx_insert_oslo_dt}},
 \code{\link{nor_xxx_position_title_insert_oslo_bxxxx_insert_oslo_dt}}
 }

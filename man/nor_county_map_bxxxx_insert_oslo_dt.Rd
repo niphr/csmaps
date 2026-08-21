@@ -181,12 +181,12 @@ q
 vignette uses the 2020, 2019 or 2017 datasets, or any label dataset on this
 page.
 
-Other county maps: 
+Other county maps:
 \code{\link{nor_county_map_bxxxx_default_dt}},
 \code{\link{nor_county_map_bxxxx_default_sf}},
 \code{\link{nor_county_map_bxxxx_split_dt}}
 
-Other insert-Oslo layout datasets: 
+Other insert-Oslo layout datasets:
 \code{\link{nor_municip_map_bxxxx_insert_oslo_dt}},
 \code{\link{nor_xxx_position_title_insert_oslo_bxxxx_insert_oslo_dt}}
 }

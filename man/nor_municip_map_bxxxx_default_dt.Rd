@@ -126,7 +126,7 @@ q
 \code{nor_municip_map_b2024_default_dt}. No vignette uses the 2020 or 2019
 datasets, or any label dataset on this page.
 
-Other municipality maps: 
+Other municipality maps:
 \code{\link{nor_municip_map_bxxxx_default_sf}},
 \code{\link{nor_municip_map_bxxxx_insert_oslo_dt}},
 \code{\link{nor_municip_map_bxxxx_split_dt}}

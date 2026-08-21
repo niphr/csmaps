@@ -163,7 +163,7 @@ q
 with \code{nor_county_position_geolabels_b2024_split_dt}. No vignette uses
 the 2020 datasets.
 
-Other county maps: 
+Other county maps:
 \code{\link{nor_county_map_bxxxx_default_dt}},
 \code{\link{nor_county_map_bxxxx_default_sf}},
 \code{\link{nor_county_map_bxxxx_insert_oslo_dt}}

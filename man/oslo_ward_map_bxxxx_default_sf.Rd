@@ -49,10 +49,10 @@ q
 \pkg{leaflet} workflow, but on the county sf dataset. No vignette uses an
 Oslo ward sf dataset.
 
-Other Oslo ward maps: 
+Other Oslo ward maps:
 \code{\link{oslo_ward_map_bxxxx_default_dt}}
 
-Other sf maps: 
+Other sf maps:
 \code{\link{nor_county_map_bxxxx_default_sf}},
 \code{\link{nor_municip_map_bxxxx_default_sf}}
 }

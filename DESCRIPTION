@@ -43,8 +43,8 @@ Suggests: testthat,
     leaflet,
     sf,
     csdata (>= 2023.5.22)
-RoxygenNote: 7.3.3
 VignetteBuilder: knitr
 Encoding: UTF-8
 LazyDataCompression: xz
 Config/Needs/website: niphr/cstemplate
+Config/roxygen2/version: 8.0.0

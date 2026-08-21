@@ -87,7 +87,7 @@ q
 \code{vignette("layout", package = "csmaps")} explains the split layout, but
 draws it with the county map. No vignette uses a municipality split dataset.
 
-Other municipality maps: 
+Other municipality maps:
 \code{\link{nor_municip_map_bxxxx_default_dt}},
 \code{\link{nor_municip_map_bxxxx_default_sf}},
 \code{\link{nor_municip_map_bxxxx_insert_oslo_dt}}

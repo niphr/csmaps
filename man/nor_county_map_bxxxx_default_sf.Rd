@@ -59,12 +59,12 @@ q
 \code{nor_county_map_b2024_default_sf} to \pkg{leaflet}. No vignette uses the
 2020, 2019 or 2017 sf datasets.
 
-Other county maps: 
+Other county maps:
 \code{\link{nor_county_map_bxxxx_default_dt}},
 \code{\link{nor_county_map_bxxxx_insert_oslo_dt}},
 \code{\link{nor_county_map_bxxxx_split_dt}}
 
-Other sf maps: 
+Other sf maps:
 \code{\link{nor_municip_map_bxxxx_default_sf}},
 \code{\link{oslo_ward_map_bxxxx_default_sf}}
 }

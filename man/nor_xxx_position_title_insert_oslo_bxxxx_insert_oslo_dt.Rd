@@ -74,7 +74,7 @@ q
 \code{nor_county_map_b2024_insert_oslo_dt}. No vignette uses the 2020, 2019
 or 2017 datasets.
 
-Other insert-Oslo layout datasets: 
+Other insert-Oslo layout datasets:
 \code{\link{nor_county_map_bxxxx_insert_oslo_dt}},
 \code{\link{nor_municip_map_bxxxx_insert_oslo_dt}}
 }

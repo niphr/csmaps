@@ -55,12 +55,12 @@ q
 \pkg{leaflet} workflow, but on the county sf dataset. No vignette uses a
 municipality sf dataset.
 
-Other municipality maps: 
+Other municipality maps:
 \code{\link{nor_municip_map_bxxxx_default_dt}},
 \code{\link{nor_municip_map_bxxxx_insert_oslo_dt}},
 \code{\link{nor_municip_map_bxxxx_split_dt}}
 
-Other sf maps: 
+Other sf maps:
 \code{\link{nor_county_map_bxxxx_default_sf}},
 \code{\link{oslo_ward_map_bxxxx_default_sf}}
 }

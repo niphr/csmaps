@@ -112,7 +112,7 @@ Load csmaps alongside ggplot2 and data.table:
 
 ``` r
 library(csmaps)
-#> csmaps 2026.8.21
+#> csmaps 2026.8.22
 #> https://niphr.github.io/csmaps/
 library(ggplot2)
 library(data.table)
@@ -121,7 +121,6 @@ library(data.table)
 #> The following object is masked from 'package:base':
 #> 
 #>     %notin%
-library(magrittr)
 ```
 
 ## A first map

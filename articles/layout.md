@@ -6,7 +6,7 @@ scheme and then shows what each layout looks like.
 
 ``` r
 library(csmaps)
-#> csmaps 2026.8.20
+#> csmaps 2026.8.21
 #> https://niphr.github.io/csmaps/
 library(ggplot2)
 library(data.table)

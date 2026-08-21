@@ -112,7 +112,7 @@ Load csmaps alongside ggplot2 and data.table:
 
 ``` r
 library(csmaps)
-#> csmaps 2026.8.20
+#> csmaps 2026.8.21
 #> https://niphr.github.io/csmaps/
 library(ggplot2)
 library(data.table)
@@ -182,4 +182,4 @@ q
 For a split north/south view or an inset that enlarges Oslo, see the
 *layout* vignette. To shade regions by your own numbers, see
 *customization*. The full list of datasets lives in the
-[reference](https://niphr.github.io/csmaps/reference/index.md).
+[reference](https://niphr.github.io/csmaps/reference/index.html).

@@ -119,7 +119,6 @@ Load csmaps alongside ggplot2 and data.table:
 library(csmaps)
 library(ggplot2)
 library(data.table)
-library(magrittr)
 ```
 
 ## A first map

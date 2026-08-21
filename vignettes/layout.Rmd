@@ -27,7 +27,6 @@ what each layout looks like.
 library(csmaps)
 library(ggplot2)
 library(data.table)
-library(magrittr)
 ```
 
 ## Naming scheme

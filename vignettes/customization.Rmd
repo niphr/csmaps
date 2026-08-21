@@ -23,7 +23,6 @@ knitr::opts_chunk$set(
 library(csmaps)
 library(ggplot2)
 library(data.table)
-library(magrittr)
 ```
 
 This vignette covers three tasks:

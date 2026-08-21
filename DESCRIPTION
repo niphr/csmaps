@@ -1,6 +1,6 @@
 Package: csmaps
 Title: Preformatted Maps of Norway that Don't Need Geolibraries
-Version: 2026.8.21
+Version: 2026.8.22
 Authors@R:
     c(
       person(
@@ -38,7 +38,6 @@ Imports: data.table,
 Suggests: testthat,
     knitr,
     rmarkdown,
-    magrittr,
     ggrepel,
     leaflet,
     sf,

@@ -1,3 +1,9 @@
+# Version 2026.8.21
+
+- The vignette links to the reference index by its full URL. The relative form,
+  `../reference/index.html`, resolves on the pkgdown site and nowhere inside the
+  tarball, so `R CMD check` reported it as a possibly invalid URL.
+
 # Version 2026.8.20
 
 - `.Rbuildignore` excludes `.github`. The workflow directory shipped inside the

@@ -485,7 +485,7 @@
 #' @rdname nor_county_map_bxxxx_split_dt
 #' @export
 annotate_oslo_nor_map_bxxxx_split_dt <- function() {
-  list(
+  return(list(
     # ggplot2::annotate(
     #   "rect",
     #   xmin = 0.5,
@@ -510,5 +510,5 @@ annotate_oslo_nor_map_bxxxx_split_dt <- function() {
       y = 59.15,
       label = "Oslo"
     )
-  )
+  ))
 }

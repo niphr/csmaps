@@ -1,6 +1,6 @@
 Package: csmaps
 Title: Preformatted Maps of Norway that Don't Need Geolibraries
-Version: 2026.8.22
+Version: 2026.11.27
 Authors@R:
     c(
       person(

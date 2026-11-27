@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 2026.11.27
+
+- The `warning` handler in `.onAttach()` and
+  [`annotate_oslo_nor_map_bxxxx_split_dt()`](https://niphr.github.io/csmaps/reference/nor_county_map_bxxxx_split_dt.md)
+  end in an explicit [`return()`](https://rdrr.io/r/base/function.html).
+  The CI lint gate passes, and no value changes.
+
 ## Version 2026.8.22
 
 - The package drops `magrittr`. Every `%>%` is now the base pipe `|>`,

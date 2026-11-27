@@ -30,13 +30,13 @@ can build the name you want instead of searching for it:
 
     <area>_<content>_b<year>_<layout>_<type>
 
-| part      | values                                                                                                                                                  |
-|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `area`    | `nor_county`, `nor_municip`, `oslo_ward` (`nor_xxx` = not tied to one area)                                                                             |
+| part | values |
+|----|----|
+| `area` | `nor_county`, `nor_municip`, `oslo_ward` (`nor_xxx` = not tied to one area) |
 | `content` | `map` (the polygons), `position_geolabels` (one label point per region), `position_title_insert_oslo` (where to place the “Oslo” label on an inset map) |
-| `b<year>` | `b2017`, `b2019`, `b2020`, `b2024` — the borders in force that year                                                                                     |
-| `layout`  | `default`, `insert_oslo`, `split`                                                                                                                       |
-| `type`    | `dt` (a `data.table`) or `sf` (an `sf` object)                                                                                                          |
+| `b<year>` | `b2017`, `b2019`, `b2020`, `b2024` — the borders in force that year |
+| `layout` | `default`, `insert_oslo`, `split` |
+| `type` | `dt` (a `data.table`) or `sf` (an `sf` object) |
 
 So the 2024 municipality polygons, as a `data.table`, are
 `nor_municip_map_b2024_default_dt`. Not every combination exists; list
@@ -112,7 +112,7 @@ Load csmaps alongside ggplot2 and data.table:
 
 ``` r
 library(csmaps)
-#> csmaps 2026.8.22
+#> csmaps 2026.11.27
 #> https://niphr.github.io/csmaps/
 library(ggplot2)
 library(data.table)

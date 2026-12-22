@@ -6,7 +6,7 @@ title: csmaps
 
 <div class="cs-cards">
 <div class="cs-card"><div class="cs-card-num">01</div><h3>County</h3><p>All Norwegian counties, in multiple layouts and coordinate systems.</p></div>
-<div class="cs-card"><div class="cs-card-num">02</div><h3>Municipality</h3><p>Full municipal maps for the 2024, 2020, 2019 &amp; 2017 redistricting.</p></div>
+<div class="cs-card"><div class="cs-card-num">02</div><h3>Municipality</h3><p>Full municipal maps for the 2024, 2020 and 2019 borders.</p></div>
 <div class="cs-card"><div class="cs-card-num">03</div><h3>City ward</h3><p>Detailed Oslo <em>bydeler</em> for fine-grained urban reporting.</p></div>
 </div>
 

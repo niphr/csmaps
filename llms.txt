@@ -10,7 +10,7 @@ All Norwegian counties, in multiple layouts and coordinate systems.
 
 ### Municipality
 
-Full municipal maps for the 2024, 2020, 2019 & 2017 redistricting.
+Full municipal maps for the 2024, 2020 and 2019 borders.
 
 03
 

@@ -486,15 +486,6 @@
 #' @export
 annotate_oslo_nor_map_bxxxx_split_dt <- function() {
   return(list(
-    # ggplot2::annotate(
-    #   "rect",
-    #   xmin = 0.5,
-    #   xmax = 3.9,
-    #   ymin = 58.9,
-    #   ymax = 61.4,
-    #   alpha = .2,
-    #   fill = "grey"
-    # ),
     ggplot2::annotate(
       "rect",
       xmin = 0.5,
